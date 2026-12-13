@@ -4,7 +4,7 @@
 // @name:vi-VN      Drag n Drop Enhanced for Windows 10 và 11
 // @description     Dual macOS & Windows Fluent Drag & Drop Shelf for Files, Images, Text & URLs — with Taskbar Minimized Status Pill, Shake-to-Summon, Edge-Bump & optional Win+V Clipboard History Replacement for Windows 10 & 11.
 // @description:vi-VN Kệ kéo-thả giao diện kép macOS & Windows Fluent cho Tệp, Hình ảnh, Văn bản & URL — có Viên thuốc trạng thái trên Taskbar khi thu nhỏ, Lắc chuột, Chạm cạnh & tùy chọn thay thế Win+V cho Windows 10 & 11.
-// @version         2.0.1.0
+// @version         2.1.0.0
 // @author          caotu2005
 // @github          https://github.com/caotu2005
 // @include         windhawk.exe
@@ -57,9 +57,17 @@ A lightweight, native Direct2D + WIC + OLE2 **Drag & Drop Shelf & Optional `Win 
   - **Browser & App Images (`FileContents` / `PNG` / `CF_DIB`):** Drag images directly from Chrome, Edge, Firefox, Paint, or Word with WIC rounded thumbnails and Quick Look preview (with fullscreen lightbox); dragging out exposes `CF_HDROP` + `PNG` + `CF_DIB` simultaneously.
   - **Selected Text & Web Links (`CF_UNICODETEXT` / `UniformResourceLocatorW`):** Stage text snippets or URLs and drop them into any editor, browser, or chat app.
   - **Live Copy / Cut / Paste Alerts:** Non-blocking toast notifications for Copy, Cut, and Paste actions, respecting both `ExcludeClipboardContentFromMonitorProcessing` and `CanIncludeInClipboardHistory = 0` so protected/password content is never previewed.
+- **Export to ZIP:**
+  - The archive button next to the drag footer saves every staged item (files, folders, images, text, links) to a `.zip` archive, in your **Downloads** folder or a folder of your choice. A **Save As** dialog can be used instead, and the whole feature can be turned off.
+  - While the export runs, hovering the button shows its approximate progress; click it again to cancel.
+  - Entries are stored without compression (ZIP64 is used above 4 GB).
+  - **Drag the button** onto an Explorer window or the desktop to create the archive there.
+  - **Drag it onto another file manager or app** that accepts files: a small archive is dropped as is. For a large one, an **empty file** is dropped first, then replaced with the archive when it is ready. Do not move or rename it until the notification appears. Apps that attach a file immediately (mail, web upload) would receive the empty file: export first, then attach.
+  - **To find where that empty file landed**, the mod watches file creations on local, removable and mapped drives, for at most 60 seconds after the drop. Only an empty file with the expected name, owned by your account (or by Administrators), is used; nothing about other files is kept. If it cannot be found (for example on a phone or an unmapped network path), the archive is saved in the export folder.
 - **Optional `Win + V` Clipboard History Replacement (Off by Default):**
   - Enable **Replace `Win + V`** in settings to intercept `Win + V` cleanly and open the **Clipboard History** tab right beside your cursor (with 10–100 configurable history slots and category filters).
-  - **Storage Note:** Staged browser/app images, virtual files, and images saved in Clipboard History (while `Replace Win + V` is enabled) are temporarily stored as files inside this mod's Windhawk storage folder (`staged/<UserSID>/`) while they remain on the shelf or in history, and are automatically cleared when removed, unloaded, or on next startup.
+  - **Storage Note:** Staged browser/app images, virtual files, and images saved in Clipboard History (while `Replace Win + V` is enabled) are temporarily stored as files inside this mod's Windhawk storage folder (`staged/<UserSID>/`) while they remain on the shelf or in history, and are automatically cleared when removed, unloaded, or on next startup. ZIP export uses the same folder for its working files. A partial archive or empty placeholder left in your own folders by a crash is removed at the next startup.
+  - Files dragged from mail or other apps that cannot be read completely, or above 2 GB, are refused rather than added truncated.
 - **30 Global Languages:** Automatically detects your Windows display language across 30 major languages (including English, Vietnamese, Chinese, Spanish, French, German, Japanese, Korean, Portuguese, Russian, Arabic, Hindi, Indonesian, Turkish, and more), or select any language manually in Settings.
 - **Flexible Triggers:**
   - **Auto-Summon on File Drag**, **Shake-to-Summon** near cursor, **Screen Edge-Bump** while dragging text/images, and an optional **`Alt + Shift + D`** global toggle hotkey (**off by default** so it does not override `Alt + Shift + D` in apps such as Microsoft Word).
@@ -80,6 +88,13 @@ A lightweight, native Direct2D + WIC + OLE2 **Drag & Drop Shelf & Optional `Win 
 - **Kéo thả mọi nội dung & Thông báo Sao chép / Dán:**
   - Hỗ trợ tệp/thư mục (`CF_HDROP`), hình ảnh từ trình duyệt/ứng dụng (`FileContents` / `PNG` / `CF_DIB`), văn bản, URL, lọc theo loại (`Tất cả / Văn bản / Ảnh / Tệp / Nhạc`), xem trước ảnh toàn màn hình, mở thư mục chứa tệp và phát nhạc trực tiếp.
   - Thông báo nổi khi Sao chép / Cắt / Dán tự động bỏ qua nội dung bảo mật (`ExcludeClipboardContentFromMonitorProcessing` và `CanIncludeInClipboardHistory = 0`).
+- **Xuất ra ZIP:**
+  - Nút lưu trữ cạnh chân kệ lưu mọi mục trên kệ (tệp, thư mục, ảnh, văn bản, liên kết) thành tệp `.zip` trong thư mục **Tải xuống** hoặc thư mục bạn chọn. Có thể dùng hộp thoại **Lưu thành**, hoặc tắt hẳn tính năng.
+  - Khi đang xuất, rê chuột lên nút để xem tiến độ gần đúng; bấm lần nữa để hủy.
+  - Các mục được lưu không nén (dùng ZIP64 khi vượt 4 GB).
+  - **Kéo nút** vào cửa sổ Explorer hoặc màn hình nền để tạo tệp ZIP ngay tại đó.
+  - **Kéo vào trình quản lý tệp hoặc ứng dụng khác**: tệp ZIP nhỏ được thả nguyên vẹn. Với tệp lớn, một **tệp rỗng** được thả trước rồi được thay bằng tệp ZIP khi hoàn tất. Không di chuyển hay đổi tên trước khi có thông báo. Ứng dụng đính kèm tệp ngay (thư, tải lên web) sẽ nhận tệp rỗng: hãy xuất trước rồi đính kèm.
+  - **Để tìm vị trí tệp rỗng**, mod theo dõi việc tạo tệp trên các ổ cục bộ, ổ rời và ổ mạng đã gán, tối đa 60 giây sau khi thả. Chỉ tệp rỗng đúng tên và thuộc tài khoản của bạn (hoặc Administrators) mới được dùng; không lưu thông tin về tệp khác. Nếu không tìm thấy, tệp ZIP được lưu vào thư mục xuất.
 - **Tùy chọn thay thế `Win + V` (Mặc định tắt):**
   - Bật **Thay thế `Win + V`** trong Cài đặt để dùng tab **Lịch sử Clipboard** tích hợp (lưu 10–100 mục).
   - **Lưu ý lưu trữ:** Hình ảnh kéo từ trình duyệt/ứng dụng, tệp ảo và hình ảnh trong Lịch sử Clipboard (khi bật `Thay thế Win + V`) được lưu tạm dạng tệp trong thư mục lưu trữ riêng của mod (`staged/<UserSID>/`), và tự động xóa khi gỡ mục, tắt mod hoặc lần khởi chạy kế tiếp.
@@ -298,6 +313,25 @@ A lightweight, native Direct2D + WIC + OLE2 **Drag & Drop Shelf & Optional `Win 
     - light: Giao diện Sáng
   $name: 3. macOS & Windows Appearance
   $name:vi-VN: 3. Giao diện macOS & Windows
+
+- exportGroup:
+  - zipEnabled: true
+    $name: Enable ZIP export
+    $name:fr-FR: Activer l'export ZIP
+    $name:vi-VN: Bật xuất ZIP
+  - zipSaveAs: false
+    $name: Ask where to save (Save As)
+    $name:fr-FR: Demander où enregistrer (Enregistrer sous)
+    $name:vi-VN: Hỏi nơi lưu (Lưu thành)
+  - zipFolder: ""
+    $name: Export folder (empty = Downloads)
+    $name:fr-FR: Dossier d'export (vide = Téléchargements)
+    $name:vi-VN: Thư mục xuất (để trống = Tải xuống)
+    $description: Full path, environment variables allowed, e.g. %USERPROFILE%\Documents\Exports
+    $description:fr-FR: Chemin complet, variables d'environnement acceptées, par exemple %USERPROFILE%\Documents\Exports
+  $name: 4. ZIP Export
+  $name:fr-FR: 4. Export ZIP
+  $name:vi-VN: 4. Xuất ZIP
 */
 // ==/WindhawkModSettings==
 
@@ -317,6 +351,8 @@ A lightweight, native Direct2D + WIC + OLE2 **Drag & Drop Shelf & Optional `Win 
 #include <shellapi.h>
 #include <shlobj.h>
 #include <shlwapi.h>
+#include <exdisp.h>
+#include <servprov.h>
 #include <ole2.h>
 #include <mmsystem.h>
 #include <d2d1.h>
@@ -335,6 +371,7 @@ A lightweight, native Direct2D + WIC + OLE2 **Drag & Drop Shelf & Optional `Win 
 #include <mutex>
 #include <string>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 extern "C" IMAGE_DOS_HEADER __ImageBase;
@@ -385,6 +422,9 @@ struct ModSettings {
     GlassStyle  glassStyle  = GlassStyle::MacOsFrosted;
     ColorMode   colorMode   = ColorMode::Auto;
     UiLang      lang        = UiLang::Auto;
+    bool         zipEnabled = true;
+    bool         zipSaveAs  = false;
+    std::wstring zipFolder;          // empty = Downloads
 };
 
 static ModSettings       g_settings;
@@ -428,6 +468,8 @@ static void EnsureRegisteredFormats() {
 #define WM_APP_RELOAD_SETTINGS (WM_APP + 201)
 #define WM_APP_WINV_SUMMON     (WM_APP + 202)
 #define WM_APP_PASTE_ALERT     (WM_APP + 203)
+#define WM_APP_ZIP_DONE        (WM_APP + 204)
+#define WM_APP_ZIP_STARTED     (WM_APP + 205)
 
 #define IDT_DRAG_POLL      2001
 #define IDT_ANIM_FRAME     2002
@@ -437,6 +479,7 @@ static void EnsureRegisteredFormats() {
 #define IDT_PILL_ANIM      2006
 #define IDT_ALERT_ANIM     2007
 #define IDT_ALERT_EXPIRE   2008
+#define IDT_ZIP_TIP        2009
 
 #define HOTKEY_TOGGLE_SHELF 0x4452
 
@@ -498,7 +541,7 @@ static bool ComputeUseVietnamese(UiLang lang) {
     return ResolveActiveLangIndex(lang) == 1;
 }
 
-static constexpr size_t kLocStringCount = 48;
+static constexpr size_t kLocStringCount = 57;
 static constexpr const wchar_t* kLocEnKeys[kLocStringCount] = {
     L"Folder",
     L"Web Link",
@@ -547,66 +590,75 @@ static constexpr const wchar_t* kLocEnKeys[kLocStringCount] = {
     L"Shelf Pinned",
     L"Shelf Unpinned",
     L"Clipboard history cleared",
-    L"Shelf cleared"
+    L"Shelf cleared",
+    L"Creating ZIP…",
+    L"ZIP created",
+    L" skipped",
+    L"ZIP export failed",
+    L"ZIP export cancelled",
+    L"File too large or unreadable: not added",
+    L"Release over a folder",
+    L"Destination not found: ZIP saved in the export folder",
+    L"Click to export as ZIP, or drag onto a folder"
 };
 
 static constexpr const wchar_t* kLocExtraTables[28][kLocStringCount] = {
     // zh_cn (简体中文)
-    { L"文件夹", L"网页链接", L" 字符", L"已从剪贴板添加", L"剪贴板无新内容", L"已复制到剪贴板", L" 项", L" 项", L"已复制图片", L"已复制文本", L"已复制文件", L"已粘贴图片", L"已粘贴文本", L"已粘贴文件", L"+ 拖放", L"暂存架", L"松开以暂存", L"拖放文件、图片、文本", L"或点击从剪贴板粘贴", L"剪贴板", L"拖放架", L"剪贴板 (Win+V)", L"全部", L"文本", L"图片", L"文件", L"音频", L"此分类下暂无项目", L"剪贴板历史为空", L"将文件、图片或文本拖放到此处", L"点击粘贴 • 拖动放置", L"+ 拖放更多", L"将项目拖到目标应用", L"拖出全部 (", L" 项)", L"图片", L" 个文件", L" 个文件", L"已剪切文件", L"受保护内容", L"私密", L"已剪切文本", L"剪贴板图片", L"已剪切图片", L"已固定暂存架", L"已取消固定", L"已清空剪贴板历史", L"已清空暂存架" },
+    { L"文件夹", L"网页链接", L" 字符", L"已从剪贴板添加", L"剪贴板无新内容", L"已复制到剪贴板", L" 项", L" 项", L"已复制图片", L"已复制文本", L"已复制文件", L"已粘贴图片", L"已粘贴文本", L"已粘贴文件", L"+ 拖放", L"暂存架", L"松开以暂存", L"拖放文件、图片、文本", L"或点击从剪贴板粘贴", L"剪贴板", L"拖放架", L"剪贴板 (Win+V)", L"全部", L"文本", L"图片", L"文件", L"音频", L"此分类下暂无项目", L"剪贴板历史为空", L"将文件、图片或文本拖放到此处", L"点击粘贴 • 拖动放置", L"+ 拖放更多", L"将项目拖到目标应用", L"拖出全部 (", L" 项)", L"图片", L" 个文件", L" 个文件", L"已剪切文件", L"受保护内容", L"私密", L"已剪切文本", L"剪贴板图片", L"已剪切图片", L"已固定暂存架", L"已取消固定", L"已清空剪贴板历史", L"已清空暂存架", L"正在创建 ZIP…", L"ZIP 已创建", L" 项已跳过", L"ZIP 导出失败", L"已取消 ZIP 导出", L"文件过大或无法读取：未添加", L"请在文件夹上松开", L"未找到目标位置：ZIP 已保存到导出文件夹", L"点击导出为 ZIP，或拖到文件夹上" },
     // zh_tw (繁體中文)
-    { L"資料夾", L"網頁連結", L" 字元", L"已從剪貼簿新增", L"剪貼簿無新內容", L"已複製到剪貼簿", L" 項", L" 項", L"已複製圖片", L"已複製文字", L"已複製檔案", L"已貼上圖片", L"已貼上文字", L"已貼上檔案", L"+ 拖放", L"暫存架", L"放開以暫存", L"拖放檔案、圖片、文字", L"或點擊從剪貼簿貼上", L"剪貼簿", L"拖放架", L"剪貼簿 (Win+V)", L"全部", L"文字", L"圖片", L"檔案", L"音訊", L"此分類下沒有項目", L"剪貼簿記錄為空", L"將檔案、圖片或文字拖放到此處", L"點擊貼上 • 拖曳放置", L"+ 拖放更多", L"將項目拖至目標應用程式", L"拖出全部 (", L" 項)", L"圖片", L" 個檔案", L" 個檔案", L"已剪下檔案", L"受保護內容", L"私密", L"已剪下文字", L"剪貼簿圖片", L"已剪下圖片", L"已釘選暫存架", L"已取消釘選", L"已清除剪貼簿記錄", L"已清空暫存架" },
+    { L"資料夾", L"網頁連結", L" 字元", L"已從剪貼簿新增", L"剪貼簿無新內容", L"已複製到剪貼簿", L" 項", L" 項", L"已複製圖片", L"已複製文字", L"已複製檔案", L"已貼上圖片", L"已貼上文字", L"已貼上檔案", L"+ 拖放", L"暫存架", L"放開以暫存", L"拖放檔案、圖片、文字", L"或點擊從剪貼簿貼上", L"剪貼簿", L"拖放架", L"剪貼簿 (Win+V)", L"全部", L"文字", L"圖片", L"檔案", L"音訊", L"此分類下沒有項目", L"剪貼簿記錄為空", L"將檔案、圖片或文字拖放到此處", L"點擊貼上 • 拖曳放置", L"+ 拖放更多", L"將項目拖至目標應用程式", L"拖出全部 (", L" 項)", L"圖片", L" 個檔案", L" 個檔案", L"已剪下檔案", L"受保護內容", L"私密", L"已剪下文字", L"剪貼簿圖片", L"已剪下圖片", L"已釘選暫存架", L"已取消釘選", L"已清除剪貼簿記錄", L"已清空暫存架", L"正在建立 ZIP…", L"ZIP 已建立", L" 項已略過", L"ZIP 匯出失敗", L"已取消 ZIP 匯出", L"檔案過大或無法讀取：未加入", L"請在資料夾上放開", L"找不到目的地：ZIP 已儲存到匯出資料夾", L"按一下匯出為 ZIP，或拖曳到資料夾" },
     // es (Español)
-    { L"Carpeta", L"Enlace web", L" caracteres", L"Añadido del portapapeles", L"Nada nuevo en el portapapeles", L"Copiado al portapapeles", L" elemento", L" elementos", L"Imagen copiada", L"Texto copiado", L"Archivos copiados", L"Imagen pegada", L"Texto pegado", L"Archivos pegados", L"+ Soltar", L"Estante", L"Suelta para guardar", L"Suelta archivos, imágenes o texto", L"O haz clic para pegar del portapapeles", L"Portapapeles", L"Estante", L"Portapapeles (Win+V)", L"Todo", L"Texto", L"Imágenes", L"Archivos", L"Audio", L"No hay elementos en esta categoría", L"El historial del portapapeles está vacío", L"Suelta archivos, imágenes o texto aquí", L"Clic para pegar • Arrastra para soltar", L"+ Soltar más", L"Arrastra al programa de destino", L"Arrastrar todo (", L" elementos)", L"Imagen", L" archivo", L" archivos", L"Archivos cortados", L"Contenido protegido", L"Privado", L"Texto cortado", L"Imagen del portapapeles", L"Imagen cortada", L"Estante fijado", L"Estante desfijado", L"Historial del portapapeles borrado", L"Estante vaciado" },
+    { L"Carpeta", L"Enlace web", L" caracteres", L"Añadido del portapapeles", L"Nada nuevo en el portapapeles", L"Copiado al portapapeles", L" elemento", L" elementos", L"Imagen copiada", L"Texto copiado", L"Archivos copiados", L"Imagen pegada", L"Texto pegado", L"Archivos pegados", L"+ Soltar", L"Estante", L"Suelta para guardar", L"Suelta archivos, imágenes o texto", L"O haz clic para pegar del portapapeles", L"Portapapeles", L"Estante", L"Portapapeles (Win+V)", L"Todo", L"Texto", L"Imágenes", L"Archivos", L"Audio", L"No hay elementos en esta categoría", L"El historial del portapapeles está vacío", L"Suelta archivos, imágenes o texto aquí", L"Clic para pegar • Arrastra para soltar", L"+ Soltar más", L"Arrastra al programa de destino", L"Arrastrar todo (", L" elementos)", L"Imagen", L" archivo", L" archivos", L"Archivos cortados", L"Contenido protegido", L"Privado", L"Texto cortado", L"Imagen del portapapeles", L"Imagen cortada", L"Estante fijado", L"Estante desfijado", L"Historial del portapapeles borrado", L"Estante vaciado", L"Creando ZIP…", L"ZIP creado", L" omitidos", L"Error al exportar el ZIP", L"Exportación ZIP cancelada", L"Archivo demasiado grande o ilegible: no añadido", L"Suelte sobre una carpeta", L"Destino no encontrado: ZIP guardado en la carpeta de exportación", L"Haz clic para exportar a ZIP o arrastra a una carpeta" },
     // fr (Français)
-    { L"Dossier", L"Lien web", L" car.", L"Ajouté depuis le presse-papiers", L"Rien de nouveau dans le presse-papiers", L"Copié dans le presse-papiers", L" élément", L" éléments", L"Image copiée", L"Texte copié", L"Fichiers copiés", L"Image collée", L"Texte collé", L"Fichiers collés", L"+ Déposer", L"Étagère", L"Relâchez pour déposer", L"Déposez fichiers, images ou texte", L"Ou cliquez pour coller du presse-papiers", L"Presse-papiers", L"Étagère", L"Presse-papiers (Win+V)", L"Tout", L"Texte", L"Images", L"Fichiers", L"Audio", L"Aucun élément dans cette catégorie", L"L'historique du presse-papiers est vide", L"Déposez des fichiers, images ou texte ici", L"Cliquez pour coller • Glissez pour déposer", L"+ Déposer plus", L"Glissez vers l'application cible", L"Tout glisser (", L" éléments)", L"Image", L" fichier", L" fichiers", L"Fichiers coupés", L"Contenu protégé", L"Privé", L"Texte coupé", L"Image du presse-papiers", L"Image coupée", L"Étagère épinglée", L"Étagère détachée", L"Historique du presse-papiers effacé", L"Étagère vidée" },
+    { L"Dossier", L"Lien web", L" car.", L"Ajouté depuis le presse-papiers", L"Rien de nouveau dans le presse-papiers", L"Copié dans le presse-papiers", L" élément", L" éléments", L"Image copiée", L"Texte copié", L"Fichiers copiés", L"Image collée", L"Texte collé", L"Fichiers collés", L"+ Déposer", L"Étagère", L"Relâchez pour déposer", L"Déposez fichiers, images ou texte", L"Ou cliquez pour coller du presse-papiers", L"Presse-papiers", L"Étagère", L"Presse-papiers (Win+V)", L"Tout", L"Texte", L"Images", L"Fichiers", L"Audio", L"Aucun élément dans cette catégorie", L"L'historique du presse-papiers est vide", L"Déposez des fichiers, images ou texte ici", L"Cliquez pour coller • Glissez pour déposer", L"+ Déposer plus", L"Glissez vers l'application cible", L"Tout glisser (", L" éléments)", L"Image", L" fichier", L" fichiers", L"Fichiers coupés", L"Contenu protégé", L"Privé", L"Texte coupé", L"Image du presse-papiers", L"Image coupée", L"Étagère épinglée", L"Étagère détachée", L"Historique du presse-papiers effacé", L"Étagère vidée", L"Création du ZIP…", L"ZIP créé", L" ignoré(s)", L"Échec de l'export ZIP", L"Export ZIP annulé", L"Fichier trop volumineux ou illisible : non ajouté", L"Relâchez sur un dossier", L"Destination introuvable : ZIP placé dans le dossier d'export", L"Cliquez pour exporter en ZIP, ou glissez vers un dossier" },
     // de (Deutsch)
-    { L"Ordner", L"Weblink", L" Zeichen", L"Aus Zwischenablage hinzugefügt", L"Nichts Neues in der Zwischenablage", L"In Zwischenablage kopiert", L" Element", L" Elemente", L"Bild kopiert", L"Text kopiert", L"Dateien kopiert", L"Bild eingefügt", L"Text eingefügt", L"Dateien eingefügt", L"+ Ablegen", L"Ablage", L"Loslassen zum Ablegen", L"Dateien, Bilder oder Text ablegen", L"Oder aus Zwischenablage einfügen", L"Zwischenablage", L"Ablage", L"Zwischenablage (Win+V)", L"Alle", L"Text", L"Bilder", L"Dateien", L"Audio", L"Keine Elemente in dieser Kategorie", L"Zwischenablageverlauf ist leer", L"Dateien, Bilder oder Text hier ablegen", L"Klicken zum Einfügen • Ziehen zum Ablegen", L"+ Mehr ablegen", L"In Ziel-App ziehen", L"Alle ziehen (", L" Elemente)", L"Bild", L" Datei", L" Dateien", L"Dateien ausgeschnitten", L"Geschützter Inhalt", L"Privat", L"Text ausgeschnitten", L"Zwischenablage-Bild", L"Bild ausgeschnitten", L"Ablage angeheftet", L"Ablage gelöst", L"Zwischenablageverlauf geleert", L"Ablage geleert" },
+    { L"Ordner", L"Weblink", L" Zeichen", L"Aus Zwischenablage hinzugefügt", L"Nichts Neues in der Zwischenablage", L"In Zwischenablage kopiert", L" Element", L" Elemente", L"Bild kopiert", L"Text kopiert", L"Dateien kopiert", L"Bild eingefügt", L"Text eingefügt", L"Dateien eingefügt", L"+ Ablegen", L"Ablage", L"Loslassen zum Ablegen", L"Dateien, Bilder oder Text ablegen", L"Oder aus Zwischenablage einfügen", L"Zwischenablage", L"Ablage", L"Zwischenablage (Win+V)", L"Alle", L"Text", L"Bilder", L"Dateien", L"Audio", L"Keine Elemente in dieser Kategorie", L"Zwischenablageverlauf ist leer", L"Dateien, Bilder oder Text hier ablegen", L"Klicken zum Einfügen • Ziehen zum Ablegen", L"+ Mehr ablegen", L"In Ziel-App ziehen", L"Alle ziehen (", L" Elemente)", L"Bild", L" Datei", L" Dateien", L"Dateien ausgeschnitten", L"Geschützter Inhalt", L"Privat", L"Text ausgeschnitten", L"Zwischenablage-Bild", L"Bild ausgeschnitten", L"Ablage angeheftet", L"Ablage gelöst", L"Zwischenablageverlauf geleert", L"Ablage geleert", L"ZIP wird erstellt…", L"ZIP erstellt", L" übersprungen", L"ZIP-Export fehlgeschlagen", L"ZIP-Export abgebrochen", L"Datei zu groß oder nicht lesbar: nicht hinzugefügt", L"Über einem Ordner loslassen", L"Ziel nicht gefunden: ZIP im Exportordner gespeichert", L"Klicken zum ZIP-Export oder auf einen Ordner ziehen" },
     // ja (日本語)
-    { L"フォルダー", L"Webリンク", L" 文字", L"クリップボードから追加", L"新しい項目はありません", L"クリップボードにコピーしました", L" 件", L" 件", L"画像をコピー", L"テキストをコピー", L"ファイルをコピー", L"画像を貼り付け", L"テキストを貼り付け", L"ファイルを貼り付け", L"+ ドロップ", L"シェルフ", L"離して一時保存", L"ファイル・画像・テキストをドロップ", L"またはクリップボードから貼り付け", L"クリップボード", L"ドロップシェルフ", L"クリップボード (Win+V)", L"すべて", L"テキスト", L"画像", L"ファイル", L"音声", L"このカテゴリに項目はありません", L"クリップボード履歴は空です", L"ここにファイル・画像・テキストをドロップ", L"クリックで貼り付け • ドラッグでドロップ", L"+ さらに追加", L"対象アプリへドラッグ", L"すべてドラッグ (", L" 件)", L"画像", L" 個", L" 個", L"ファイルを切り取り", L"保護されたコンテンツ", L"非公開", L"テキストを切り取り", L"クリップボード画像", L"画像を切り取り", L"シェルフを固定", L"固定を解除", L"クリップボード履歴を削除しました", L"シェルフを空にしました" },
+    { L"フォルダー", L"Webリンク", L" 文字", L"クリップボードから追加", L"新しい項目はありません", L"クリップボードにコピーしました", L" 件", L" 件", L"画像をコピー", L"テキストをコピー", L"ファイルをコピー", L"画像を貼り付け", L"テキストを貼り付け", L"ファイルを貼り付け", L"+ ドロップ", L"シェルフ", L"離して一時保存", L"ファイル・画像・テキストをドロップ", L"またはクリップボードから貼り付け", L"クリップボード", L"ドロップシェルフ", L"クリップボード (Win+V)", L"すべて", L"テキスト", L"画像", L"ファイル", L"音声", L"このカテゴリに項目はありません", L"クリップボード履歴は空です", L"ここにファイル・画像・テキストをドロップ", L"クリックで貼り付け • ドラッグでドロップ", L"+ さらに追加", L"対象アプリへドラッグ", L"すべてドラッグ (", L" 件)", L"画像", L" 個", L" 個", L"ファイルを切り取り", L"保護されたコンテンツ", L"非公開", L"テキストを切り取り", L"クリップボード画像", L"画像を切り取り", L"シェルフを固定", L"固定を解除", L"クリップボード履歴を削除しました", L"シェルフを空にしました", L"ZIP を作成中…", L"ZIP を作成しました", L" 件スキップ", L"ZIP の書き出しに失敗", L"ZIP の書き出しを中止", L"ファイルが大きすぎるか読み取れないため追加されません", L"フォルダーの上で離してください", L"保存先が見つかりません：ZIP は出力フォルダーに保存しました", L"クリックで ZIP 出力、またはフォルダーへドラッグ" },
     // ko (한국어)
-    { L"폴더", L"웹 링크", L"자", L"클립보드에서 추가됨", L"클립보드에 새 항목 없음", L"클립보드에 복사됨", L"개", L"개", L"이미지 복사됨", L"텍스트 복사됨", L"파일 복사됨", L"이미지 붙여넣기", L"텍스트 붙여넣기", L"파일 붙여넣기", L"+ 놓기", L"선반", L"놓아서 보관", L"파일, 이미지, 텍스트 놓기", L"또는 클립보드에서 붙여넣기", L"클립보드", L"드롭 선반", L"클립보드 (Win+V)", L"전체", L"텍스트", L"이미지", L"파일", L"오디오", L"이 카테고리에 항목이 없습니다", L"클립보드 기록이 비어 있습니다", L"여기에 파일, 이미지 또는 텍스트를 놓으세요", L"클릭하여 붙여넣기 • 드래그하여 놓기", L"+ 더 놓기", L"대상 앱으로 드래그", L"모두 드래그 (", L"개)", L"이미지", L"개 파일", L"개 파일", L"파일 잘라내기", L"보호된 콘텐츠", L"비공개", L"텍스트 잘라내기", L"클립보드 이미지", L"이미지 잘라내기", L"선반 고정됨", L"선반 고정 해제", L"클립보드 기록을 모두 삭제했습니다", L"선반을 모두 비웠습니다" },
+    { L"폴더", L"웹 링크", L"자", L"클립보드에서 추가됨", L"클립보드에 새 항목 없음", L"클립보드에 복사됨", L"개", L"개", L"이미지 복사됨", L"텍스트 복사됨", L"파일 복사됨", L"이미지 붙여넣기", L"텍스트 붙여넣기", L"파일 붙여넣기", L"+ 놓기", L"선반", L"놓아서 보관", L"파일, 이미지, 텍스트 놓기", L"또는 클립보드에서 붙여넣기", L"클립보드", L"드롭 선반", L"클립보드 (Win+V)", L"전체", L"텍스트", L"이미지", L"파일", L"오디오", L"이 카테고리에 항목이 없습니다", L"클립보드 기록이 비어 있습니다", L"여기에 파일, 이미지 또는 텍스트를 놓으세요", L"클릭하여 붙여넣기 • 드래그하여 놓기", L"+ 더 놓기", L"대상 앱으로 드래그", L"모두 드래그 (", L"개)", L"이미지", L"개 파일", L"개 파일", L"파일 잘라내기", L"보호된 콘텐츠", L"비공개", L"텍스트 잘라내기", L"클립보드 이미지", L"이미지 잘라내기", L"선반 고정됨", L"선반 고정 해제", L"클립보드 기록을 모두 삭제했습니다", L"선반을 모두 비웠습니다", L"ZIP 만드는 중…", L"ZIP 생성됨", L"개 건너뜀", L"ZIP 내보내기 실패", L"ZIP 내보내기 취소됨", L"파일이 너무 크거나 읽을 수 없어 추가하지 않음", L"폴더 위에 놓으세요", L"대상을 찾을 수 없음: ZIP을 내보내기 폴더에 저장", L"클릭하여 ZIP으로 내보내거나 폴더로 끌어다 놓기" },
     // pt (Português)
-    { L"Pasta", L"Link da Web", L" caract.", L"Adicionado da área de transferência", L"Nada novo na área de transferência", L"Copiado para a área de transferência", L" item", L" itens", L"Imagem copiada", L"Texto copiado", L"Arquivos copiados", L"Imagem colada", L"Texto colado", L"Arquivos colados", L"+ Soltar", L"Prateleira", L"Solte para guardar", L"Solte arquivos, imagens ou texto", L"Ou clique para colar da área de transferência", L"Área de transf.", L"Prateleira", L"Área de transf. (Win+V)", L"Tudo", L"Texto", L"Imagens", L"Arquivos", L"Áudio", L"Nenhum item nesta categoria", L"O histórico está vazio", L"Solte arquivos, imagens ou texto aqui", L"Clique para colar • Arraste para soltar", L"+ Soltar mais", L"Arraste para o aplicativo de destino", L"Arrastar tudo (", L" itens)", L"Imagem", L" arquivo", L" arquivos", L"Arquivos recortados", L"Conteúdo protegido", L"Privado", L"Texto recortado", L"Imagem da área de transf.", L"Imagem recortada", L"Prateleira fixada", L"Prateleira desafixada", L"Histórico limpo", L"Prateleira limpa" },
+    { L"Pasta", L"Link da Web", L" caract.", L"Adicionado da área de transferência", L"Nada novo na área de transferência", L"Copiado para a área de transferência", L" item", L" itens", L"Imagem copiada", L"Texto copiado", L"Arquivos copiados", L"Imagem colada", L"Texto colado", L"Arquivos colados", L"+ Soltar", L"Prateleira", L"Solte para guardar", L"Solte arquivos, imagens ou texto", L"Ou clique para colar da área de transferência", L"Área de transf.", L"Prateleira", L"Área de transf. (Win+V)", L"Tudo", L"Texto", L"Imagens", L"Arquivos", L"Áudio", L"Nenhum item nesta categoria", L"O histórico está vazio", L"Solte arquivos, imagens ou texto aqui", L"Clique para colar • Arraste para soltar", L"+ Soltar mais", L"Arraste para o aplicativo de destino", L"Arrastar tudo (", L" itens)", L"Imagem", L" arquivo", L" arquivos", L"Arquivos recortados", L"Conteúdo protegido", L"Privado", L"Texto recortado", L"Imagem da área de transf.", L"Imagem recortada", L"Prateleira fixada", L"Prateleira desafixada", L"Histórico limpo", L"Prateleira limpa", L"Criando ZIP…", L"ZIP criado", L" ignorados", L"Falha ao exportar o ZIP", L"Exportação ZIP cancelada", L"Arquivo grande demais ou ilegível: não adicionado", L"Solte sobre uma pasta", L"Destino não encontrado: ZIP salvo na pasta de exportação", L"Clique para exportar em ZIP ou arraste para uma pasta" },
     // ru (Русский)
-    { L"Папка", L"Веб-ссылка", L" симв.", L"Добавлено из буфера", L"В буфере нет нового", L"Скопировано в буфер", L" эл.", L" эл.", L"Изображение скопировано", L"Текст скопирован", L"Файлы скопированы", L"Изображение вставлено", L"Текст вставлен", L"Файлы вставлены", L"+ Бросить", L"Полка", L"Отпустите для добавления", L"Перетащите файлы, фото или текст", L"Или вставьте из буфера обмена", L"Буфер обмена", L"Полка", L"Буфер (Win+V)", L"Все", L"Текст", L"Фото", L"Файлы", L"Аудио", L"В этой категории пусто", L"История буфера обмена пуста", L"Перетащите файлы, фото или текст сюда", L"Клик — вставить • Перетащите — бросить", L"+ Добавить ещё", L"Перетащите в нужное окно", L"Перетащить все (", L" эл.)", L"Изображение", L" файл", L" файлов", L"Файлы вырезаны", L"Защищённый контент", L"Приватно", L"Текст вырезан", L"Изображение из буфера", L"Изображение вырезано", L"Полка закреплена", L"Полка откреплена", L"История буфера очищена", L"Полка очищена" },
+    { L"Папка", L"Веб-ссылка", L" симв.", L"Добавлено из буфера", L"В буфере нет нового", L"Скопировано в буфер", L" эл.", L" эл.", L"Изображение скопировано", L"Текст скопирован", L"Файлы скопированы", L"Изображение вставлено", L"Текст вставлен", L"Файлы вставлены", L"+ Бросить", L"Полка", L"Отпустите для добавления", L"Перетащите файлы, фото или текст", L"Или вставьте из буфера обмена", L"Буфер обмена", L"Полка", L"Буфер (Win+V)", L"Все", L"Текст", L"Фото", L"Файлы", L"Аудио", L"В этой категории пусто", L"История буфера обмена пуста", L"Перетащите файлы, фото или текст сюда", L"Клик — вставить • Перетащите — бросить", L"+ Добавить ещё", L"Перетащите в нужное окно", L"Перетащить все (", L" эл.)", L"Изображение", L" файл", L" файлов", L"Файлы вырезаны", L"Защищённый контент", L"Приватно", L"Текст вырезан", L"Изображение из буфера", L"Изображение вырезано", L"Полка закреплена", L"Полка откреплена", L"История буфера очищена", L"Полка очищена", L"Создание ZIP…", L"ZIP создан", L" пропущено", L"Не удалось создать ZIP", L"Экспорт в ZIP отменён", L"Файл слишком большой или не читается: не добавлен", L"Отпустите над папкой", L"Назначение не найдено: ZIP сохранён в папке экспорта", L"Нажмите, чтобы экспортировать в ZIP, или перетащите в папку" },
     // it (Italiano)
-    { L"Cartella", L"Link web", L" car.", L"Aggiunto dagli appunti", L"Nessuna novità negli appunti", L"Copiato negli appunti", L" elem.", L" elem.", L"Immagine copiata", L"Testo copiato", L"File copiati", L"Immagine incollata", L"Testo incollato", L"File incollati", L"+ Rilascia", L"Mensola", L"Rilascia per salvare", L"Trascina file, immagini o testo", L"O clicca per incollare dagli appunti", L"Appunti", L"Mensola", L"Appunti (Win+V)", L"Tutto", L"Testo", L"Immagini", L"File", L"Audio", L"Nessun elemento in questa categoria", L"Cronologia appunti vuota", L"Trascina qui file, immagini o testo", L"Clic per incollare • Trascina per rilasciare", L"+ Rilascia altro", L"Trascina nell'app di destinazione", L"Trascina tutto (", L" elem.)", L"Immagine", L" file", L" file", L"File tagliati", L"Contenuto protetto", L"Privato", L"Testo tagliato", L"Immagine appunti", L"Immagine tagliata", L"Mensola fissata", L"Mensola sbloccata", L"Cronologia appunti svuotata", L"Mensola svuotata" },
+    { L"Cartella", L"Link web", L" car.", L"Aggiunto dagli appunti", L"Nessuna novità negli appunti", L"Copiato negli appunti", L" elem.", L" elem.", L"Immagine copiata", L"Testo copiato", L"File copiati", L"Immagine incollata", L"Testo incollato", L"File incollati", L"+ Rilascia", L"Mensola", L"Rilascia per salvare", L"Trascina file, immagini o testo", L"O clicca per incollare dagli appunti", L"Appunti", L"Mensola", L"Appunti (Win+V)", L"Tutto", L"Testo", L"Immagini", L"File", L"Audio", L"Nessun elemento in questa categoria", L"Cronologia appunti vuota", L"Trascina qui file, immagini o testo", L"Clic per incollare • Trascina per rilasciare", L"+ Rilascia altro", L"Trascina nell'app di destinazione", L"Trascina tutto (", L" elem.)", L"Immagine", L" file", L" file", L"File tagliati", L"Contenuto protetto", L"Privato", L"Testo tagliato", L"Immagine appunti", L"Immagine tagliata", L"Mensola fissata", L"Mensola sbloccata", L"Cronologia appunti svuotata", L"Mensola svuotata", L"Creazione ZIP…", L"ZIP creato", L" ignorati", L"Esportazione ZIP non riuscita", L"Esportazione ZIP annullata", L"File troppo grande o illeggibile: non aggiunto", L"Rilascia su una cartella", L"Destinazione non trovata: ZIP salvato nella cartella di esportazione", L"Clic per esportare in ZIP o trascina su una cartella" },
     // ar (العربية)
-    { L"مجلد", L"رابط ويب", L" حرف", L"تمت الإضافة من الحافظة", L"لا جديد في الحافظة", L"تم النسخ إلى الحافظة", L" عنصر", L" عناصر", L"تم نسخ الصورة", L"تم نسخ النص", L"تم نسخ الملفات", L"تم لصق الصورة", L"تم لصق النص", L"تم لصق الملفات", L"+ إفلات", L"الرف", L"أفلت للحفظ", L"أفلت الملفات أو الصور أو النص", L"أو انقر للصق من الحافظة", L"الحافظة", L"رف الإفلات", L"الحافظة (Win+V)", L"الكل", L"نص", L"صور", L"ملفات", L"صوت", L"لا توجد عناصر في هذه الفئة", L"سجل الحافظة فارغ", L"أفلت الملفات أو الصور أو النص هنا", L"انقر للصق • اسحب للإفلات", L"+ إفلات المزيد", L"اسحب إلى التطبيق المطلوب", L"سحب الكل (", L" عناصر)", L"صورة", L" ملف", L" ملفات", L"تم قص الملفات", L"محتوى محمي", L"خاص", L"تم قص النص", L"صورة من الحافظة", L"تم قص الصورة", L"تم تثبيت الرف", L"تم إلغاء التثبيت", L"تم مسح سجل الحافظة", L"تم تفريغ الرف" },
+    { L"مجلد", L"رابط ويب", L" حرف", L"تمت الإضافة من الحافظة", L"لا جديد في الحافظة", L"تم النسخ إلى الحافظة", L" عنصر", L" عناصر", L"تم نسخ الصورة", L"تم نسخ النص", L"تم نسخ الملفات", L"تم لصق الصورة", L"تم لصق النص", L"تم لصق الملفات", L"+ إفلات", L"الرف", L"أفلت للحفظ", L"أفلت الملفات أو الصور أو النص", L"أو انقر للصق من الحافظة", L"الحافظة", L"رف الإفلات", L"الحافظة (Win+V)", L"الكل", L"نص", L"صور", L"ملفات", L"صوت", L"لا توجد عناصر في هذه الفئة", L"سجل الحافظة فارغ", L"أفلت الملفات أو الصور أو النص هنا", L"انقر للصق • اسحب للإفلات", L"+ إفلات المزيد", L"اسحب إلى التطبيق المطلوب", L"سحب الكل (", L" عناصر)", L"صورة", L" ملف", L" ملفات", L"تم قص الملفات", L"محتوى محمي", L"خاص", L"تم قص النص", L"صورة من الحافظة", L"تم قص الصورة", L"تم تثبيت الرف", L"تم إلغاء التثبيت", L"تم مسح سجل الحافظة", L"تم تفريغ الرف", L"جارٍ إنشاء ZIP…", L"تم إنشاء ZIP", L" تم تخطيها", L"فشل تصدير ZIP", L"أُلغي تصدير ZIP", L"الملف كبير جدًا أو غير قابل للقراءة: لم تتم إضافته", L"أفلت فوق مجلد", L"تعذر العثور على الوجهة: حُفظ ZIP في مجلد التصدير", L"انقر للتصدير كملف ZIP أو اسحب إلى مجلد" },
     // hi (हिन्दी)
-    { L"फ़ोल्डर", L"वेब लिंक", L" अक्षर", L"क्लिपबोर्ड से जोड़ा गया", L"क्लिपबोर्ड में कुछ नया नहीं", L"क्लिपबोर्ड पर कॉपी किया गया", L" आइटम", L" आइटम", L"छवि कॉपी की गई", L"टेक्स्ट कॉपी किया गया", L"फ़ाइलें कॉपी की गईं", L"छवि पेस्ट की गई", L"टेक्स्ट पेस्ट किया गया", L"फ़ाइलें पेस्ट की गईं", L"+ छोड़ें", L"शेल्फ़", L"रखने के लिए छोड़ें", L"फ़ाइलें, छवियाँ, टेक्स्ट छोड़ें", L"या क्लिपबोर्ड से पेस्ट करें", L"क्लिपबोर्ड", L"ड्रॉप शेल्फ़", L"क्लिपबोर्ड (Win+V)", L"सभी", L"टेक्स्ट", L"छवियाँ", L"फ़ाइलें", L"ऑडियो", L"इस श्रेणी में कोई आइटम नहीं", L"क्लिपबोर्ड इतिहास खाली है", L"फ़ाइलें, छवियाँ या टेक्स्ट यहाँ छोड़ें", L"पेस्ट करने के लिए क्लिक करें • ड्रैग करें", L"+ और जोड़ें", L"लक्ष्य ऐप में ड्रैग करें", L"सभी ड्रैग करें (", L" आइटम)", L"छवि", L" फ़ाइल", L" फ़ाइलें", L"फ़ाइलें कट की गईं", L"सुरक्षित सामग्री", L"निजी", L"टेक्स्ट कट किया गया", L"क्लिपबोर्ड छवि", L"छवि कट की गई", L"शेल्फ़ पिन किया गया", L"शेल्फ़ अनपिन किया गया", L"क्लिपबोर्ड इतिहास साफ़ किया गया", L"शेल्फ़ खाली किया गया" },
+    { L"फ़ोल्डर", L"वेब लिंक", L" अक्षर", L"क्लिपबोर्ड से जोड़ा गया", L"क्लिपबोर्ड में कुछ नया नहीं", L"क्लिपबोर्ड पर कॉपी किया गया", L" आइटम", L" आइटम", L"छवि कॉपी की गई", L"टेक्स्ट कॉपी किया गया", L"फ़ाइलें कॉपी की गईं", L"छवि पेस्ट की गई", L"टेक्स्ट पेस्ट किया गया", L"फ़ाइलें पेस्ट की गईं", L"+ छोड़ें", L"शेल्फ़", L"रखने के लिए छोड़ें", L"फ़ाइलें, छवियाँ, टेक्स्ट छोड़ें", L"या क्लिपबोर्ड से पेस्ट करें", L"क्लिपबोर्ड", L"ड्रॉप शेल्फ़", L"क्लिपबोर्ड (Win+V)", L"सभी", L"टेक्स्ट", L"छवियाँ", L"फ़ाइलें", L"ऑडियो", L"इस श्रेणी में कोई आइटम नहीं", L"क्लिपबोर्ड इतिहास खाली है", L"फ़ाइलें, छवियाँ या टेक्स्ट यहाँ छोड़ें", L"पेस्ट करने के लिए क्लिक करें • ड्रैग करें", L"+ और जोड़ें", L"लक्ष्य ऐप में ड्रैग करें", L"सभी ड्रैग करें (", L" आइटम)", L"छवि", L" फ़ाइल", L" फ़ाइलें", L"फ़ाइलें कट की गईं", L"सुरक्षित सामग्री", L"निजी", L"टेक्स्ट कट किया गया", L"क्लिपबोर्ड छवि", L"छवि कट की गई", L"शेल्फ़ पिन किया गया", L"शेल्फ़ अनपिन किया गया", L"क्लिपबोर्ड इतिहास साफ़ किया गया", L"शेल्फ़ खाली किया गया", L"ZIP बनाई जा रही है…", L"ZIP बन गई", L" छोड़े गए", L"ZIP निर्यात विफल", L"ZIP निर्यात रद्द", L"फ़ाइल बहुत बड़ी या अपठनीय: जोड़ी नहीं गई", L"किसी फ़ोल्डर पर छोड़ें", L"गंतव्य नहीं मिला: ZIP निर्यात फ़ोल्डर में सहेजा गया", L"ZIP निर्यात के लिए क्लिक करें, या फ़ोल्डर पर खींचें" },
     // id (Bahasa Indonesia)
-    { L"Folder", L"Tautan Web", L" karakter", L"Ditambahkan dari Clipboard", L"Tidak ada yang baru di Clipboard", L"Disalin ke Clipboard", L" item", L" item", L"Gambar Disalin", L"Teks Disalin", L"File Disalin", L"Gambar Ditempel", L"Teks Ditempel", L"File Ditempel", L"+ Lepas", L"Rak", L"Lepaskan untuk menyimpan", L"Lepas file, gambar, teks", L"Atau klik tempel dari Clipboard", L"Clipboard", L"Rak Lepas", L"Clipboard (Win+V)", L"Semua", L"Teks", L"Gambar", L"File", L"Audio", L"Tidak ada item di kategori ini", L"Riwayat clipboard kosong", L"Lepas file, gambar, atau teks di sini", L"Klik untuk tempel • Seret untuk lepas", L"+ Tambah lagi", L"Seret ke aplikasi tujuan", L"Seret semua (", L" item)", L"Gambar", L" file", L" file", L"File Dipotong", L"Konten terlindungi", L"Privat", L"Teks Dipotong", L"Gambar clipboard", L"Gambar Dipotong", L"Rak Disematkan", L"Sematkan Dilepas", L"Riwayat clipboard dihapus", L"Rak dikosongkan" },
+    { L"Folder", L"Tautan Web", L" karakter", L"Ditambahkan dari Clipboard", L"Tidak ada yang baru di Clipboard", L"Disalin ke Clipboard", L" item", L" item", L"Gambar Disalin", L"Teks Disalin", L"File Disalin", L"Gambar Ditempel", L"Teks Ditempel", L"File Ditempel", L"+ Lepas", L"Rak", L"Lepaskan untuk menyimpan", L"Lepas file, gambar, teks", L"Atau klik tempel dari Clipboard", L"Clipboard", L"Rak Lepas", L"Clipboard (Win+V)", L"Semua", L"Teks", L"Gambar", L"File", L"Audio", L"Tidak ada item di kategori ini", L"Riwayat clipboard kosong", L"Lepas file, gambar, atau teks di sini", L"Klik untuk tempel • Seret untuk lepas", L"+ Tambah lagi", L"Seret ke aplikasi tujuan", L"Seret semua (", L" item)", L"Gambar", L" file", L" file", L"File Dipotong", L"Konten terlindungi", L"Privat", L"Teks Dipotong", L"Gambar clipboard", L"Gambar Dipotong", L"Rak Disematkan", L"Sematkan Dilepas", L"Riwayat clipboard dihapus", L"Rak dikosongkan", L"Membuat ZIP…", L"ZIP dibuat", L" dilewati", L"Ekspor ZIP gagal", L"Ekspor ZIP dibatalkan", L"Berkas terlalu besar atau tidak terbaca: tidak ditambahkan", L"Lepaskan di atas folder", L"Tujuan tidak ditemukan: ZIP disimpan di folder ekspor", L"Klik untuk ekspor ZIP, atau seret ke folder" },
     // tr (Türkçe)
-    { L"Klasör", L"Web Bağlantısı", L" karakter", L"Panodan eklendi", L"Panoda yeni öğe yok", L"Panoya kopyalandı", L" öğe", L" öğe", L"Görsel Kopyalandı", L"Metin Kopyalandı", L"Dosyalar Kopyalandı", L"Görsel Yapıştırıldı", L"Metin Yapıştırıldı", L"Dosyalar Yapıştırıldı", L"+ Bırak", L"Raf", L"Eklemek için bırak", L"Dosya, görsel veya metin bırak", L"Veya panodan yapıştır", L"Pano", L"Bırakma Rafı", L"Pano (Win+V)", L"Tümü", L"Metin", L"Görsel", L"Dosya", L"Ses", L"Bu kategoride öğe yok", L"Pano geçmişi boş", L"Dosya, görsel veya metni buraya bırakın", L"Yapıştır için tıkla • Bırakmak için sürükle", L"+ Daha fazla bırak", L"Hedef uygulamaya sürükle", L"Tümünü sürükle (", L" öğe)", L"Görsel", L" dosya", L" dosya", L"Dosyalar Kesildi", L"Korumalı içerik", L"Gizli", L"Metin Kesildi", L"Pano görseli", L"Görsel Kesildi", L"Raf Sabitlendi", L"Sabitleme Kaldırıldı", L"Pano geçmişi temizlendi", L"Raf temizlendi" },
+    { L"Klasör", L"Web Bağlantısı", L" karakter", L"Panodan eklendi", L"Panoda yeni öğe yok", L"Panoya kopyalandı", L" öğe", L" öğe", L"Görsel Kopyalandı", L"Metin Kopyalandı", L"Dosyalar Kopyalandı", L"Görsel Yapıştırıldı", L"Metin Yapıştırıldı", L"Dosyalar Yapıştırıldı", L"+ Bırak", L"Raf", L"Eklemek için bırak", L"Dosya, görsel veya metin bırak", L"Veya panodan yapıştır", L"Pano", L"Bırakma Rafı", L"Pano (Win+V)", L"Tümü", L"Metin", L"Görsel", L"Dosya", L"Ses", L"Bu kategoride öğe yok", L"Pano geçmişi boş", L"Dosya, görsel veya metni buraya bırakın", L"Yapıştır için tıkla • Bırakmak için sürükle", L"+ Daha fazla bırak", L"Hedef uygulamaya sürükle", L"Tümünü sürükle (", L" öğe)", L"Görsel", L" dosya", L" dosya", L"Dosyalar Kesildi", L"Korumalı içerik", L"Gizli", L"Metin Kesildi", L"Pano görseli", L"Görsel Kesildi", L"Raf Sabitlendi", L"Sabitleme Kaldırıldı", L"Pano geçmişi temizlendi", L"Raf temizlendi", L"ZIP oluşturuluyor…", L"ZIP oluşturuldu", L" atlandı", L"ZIP dışa aktarılamadı", L"ZIP aktarımı iptal edildi", L"Dosya çok büyük veya okunamıyor: eklenmedi", L"Bir klasörün üzerine bırakın", L"Hedef bulunamadı: ZIP dışa aktarma klasörüne kaydedildi", L"ZIP olarak dışa aktarmak için tıklayın veya bir klasöre sürükleyin" },
     // pl (Polski)
-    { L"Folder", L"Link WWW", L" znaków", L"Dodano ze schowka", L"Brak nowych danych w schowku", L"Skopiowano do schowka", L" elem.", L" elem.", L"Skopiowano obraz", L"Skopiowano tekst", L"Skopiowano pliki", L"Wklejono obraz", L"Wklejono tekst", L"Wklejono pliki", L"+ Upuść", L"Półka", L"Puść, aby dodać", L"Upuść pliki, obrazy lub tekst", L"Lub kliknij, aby wkleić ze schowka", L"Schowek", L"Półka", L"Schowek (Win+V)", L"Wszystko", L"Tekst", L"Obrazy", L"Pliki", L"Audio", L"Brak elementów w tej kategorii", L"Historia schowka jest pusta", L"Upuść pliki, obrazy lub tekst tutaj", L"Kliknij, aby wkleić • Przeciągnij", L"+ Upuść więcej", L"Przeciągnij do aplikacji docelowej", L"Przeciągnij wszystko (", L" elem.)", L"Obraz", L" plik", L" plików", L"Wycięto pliki", L"Chroniona zawartość", L"Prywatne", L"Wycięto tekst", L"Obraz ze schowka", L"Wycięto obraz", L"Półka przypięta", L"Półka odpięta", L"Wyczyszczono historię schowka", L"Półka wyczyszczona" },
+    { L"Folder", L"Link WWW", L" znaków", L"Dodano ze schowka", L"Brak nowych danych w schowku", L"Skopiowano do schowka", L" elem.", L" elem.", L"Skopiowano obraz", L"Skopiowano tekst", L"Skopiowano pliki", L"Wklejono obraz", L"Wklejono tekst", L"Wklejono pliki", L"+ Upuść", L"Półka", L"Puść, aby dodać", L"Upuść pliki, obrazy lub tekst", L"Lub kliknij, aby wkleić ze schowka", L"Schowek", L"Półka", L"Schowek (Win+V)", L"Wszystko", L"Tekst", L"Obrazy", L"Pliki", L"Audio", L"Brak elementów w tej kategorii", L"Historia schowka jest pusta", L"Upuść pliki, obrazy lub tekst tutaj", L"Kliknij, aby wkleić • Przeciągnij", L"+ Upuść więcej", L"Przeciągnij do aplikacji docelowej", L"Przeciągnij wszystko (", L" elem.)", L"Obraz", L" plik", L" plików", L"Wycięto pliki", L"Chroniona zawartość", L"Prywatne", L"Wycięto tekst", L"Obraz ze schowka", L"Wycięto obraz", L"Półka przypięta", L"Półka odpięta", L"Wyczyszczono historię schowka", L"Półka wyczyszczona", L"Tworzenie ZIP…", L"Utworzono ZIP", L" pominięto", L"Eksport ZIP nieudany", L"Anulowano eksport ZIP", L"Plik zbyt duży lub nieczytelny: nie dodano", L"Upuść na folder", L"Nie znaleziono celu: ZIP zapisano w folderze eksportu", L"Kliknij, aby wyeksportować do ZIP, lub przeciągnij na folder" },
     // nl (Nederlands)
-    { L"Map", L"Weblink", L" tekens", L"Toegevoegd van klembord", L"Niets nieuws op klembord", L"Gekopieerd naar klembord", L" item", L" items", L"Afbeelding gekopieerd", L"Tekst gekopieerd", L"Bestanden gekopieerd", L"Afbeelding geplakt", L"Tekst geplakt", L"Bestanden geplakt", L"+ Neerzetten", L"Plank", L"Loslaten om te bewaren", L"Sleep bestanden, afbeeldingen of tekst", L"Of klik om van klembord te plakken", L"Klembord", L"Dropplank", L"Klembord (Win+V)", L"Alles", L"Tekst", L"Foto's", L"Bestanden", L"Audio", L"Geen items in deze categorie", L"Klembordgeschiedenis is leeg", L"Sleep bestanden, foto's of tekst hierheen", L"Klik om te plakken • Sleep om neer te zetten", L"+ Meer toevoegen", L"Sleep naar doel-app", L"Alles slepen (", L" items)", L"Afbeelding", L" bestand", L" bestanden", L"Bestanden geknipt", L"Beveiligde inhoud", L"Privé", L"Tekst geknipt", L"Klembordafbeelding", L"Afbeelding geknipt", L"Plank vastgezet", L"Plank losgemaakt", L"Klembordgeschiedenis gewist", L"Plank geleegd" },
+    { L"Map", L"Weblink", L" tekens", L"Toegevoegd van klembord", L"Niets nieuws op klembord", L"Gekopieerd naar klembord", L" item", L" items", L"Afbeelding gekopieerd", L"Tekst gekopieerd", L"Bestanden gekopieerd", L"Afbeelding geplakt", L"Tekst geplakt", L"Bestanden geplakt", L"+ Neerzetten", L"Plank", L"Loslaten om te bewaren", L"Sleep bestanden, afbeeldingen of tekst", L"Of klik om van klembord te plakken", L"Klembord", L"Dropplank", L"Klembord (Win+V)", L"Alles", L"Tekst", L"Foto's", L"Bestanden", L"Audio", L"Geen items in deze categorie", L"Klembordgeschiedenis is leeg", L"Sleep bestanden, foto's of tekst hierheen", L"Klik om te plakken • Sleep om neer te zetten", L"+ Meer toevoegen", L"Sleep naar doel-app", L"Alles slepen (", L" items)", L"Afbeelding", L" bestand", L" bestanden", L"Bestanden geknipt", L"Beveiligde inhoud", L"Privé", L"Tekst geknipt", L"Klembordafbeelding", L"Afbeelding geknipt", L"Plank vastgezet", L"Plank losgemaakt", L"Klembordgeschiedenis gewist", L"Plank geleegd", L"ZIP maken…", L"ZIP gemaakt", L" overgeslagen", L"ZIP-export mislukt", L"ZIP-export geannuleerd", L"Bestand te groot of onleesbaar: niet toegevoegd", L"Laat los boven een map", L"Doel niet gevonden: ZIP opgeslagen in de exportmap", L"Klik om als ZIP te exporteren of sleep naar een map" },
     // th (ไทย)
-    { L"โฟลเดอร์", L"ลิงก์เว็บ", L" ตัวอักษร", L"เพิ่มจากคลิปบอร์ดแล้ว", L"ไม่มีข้อมูลใหม่ในคลิปบอร์ด", L"คัดลอกไปยังคลิปบอร์ดแล้ว", L" รายการ", L" รายการ", L"คัดลอกรูปภาพแล้ว", L"คัดลอกข้อความแล้ว", L"คัดลอกไฟล์แล้ว", L"วางรูปภาพแล้ว", L"วางข้อความแล้ว", L"วางไฟล์แล้ว", L"+ วาง", L"ชั้นวาง", L"ปล่อยเพื่อพักไฟล์", L"วางไฟล์ รูปภาพ หรือข้อความ", L"หรือคลิกวางจากคลิปบอร์ด", L"คลิปบอร์ด", L"ชั้นวางไฟล์", L"คลิปบอร์ด (Win+V)", L"ทั้งหมด", L"ข้อความ", L"รูปภาพ", L"ไฟล์", L"เสียง", L"ไม่มีรายการในหมวดหมู่นี้", L"ประวัติคลิปบอร์ดว่างเปล่า", L"วางไฟล์ รูปภาพ หรือข้อความที่นี่", L"คลิกเพื่อวาง • ลากเพื่อปล่อย", L"+ เพิ่มอีก", L"ลากไปยังแอปปลายทาง", L"ลากทั้งหมด (", L" รายการ)", L"รูปภาพ", L" ไฟล์", L" ไฟล์", L"ตัดไฟล์แล้ว", L"เนื้อหาที่ได้รับการปกป้อง", L"ส่วนตัว", L"ตัดข้อความแล้ว", L"รูปภาพจากคลิปบอร์ด", L"ตัดรูปภาพแล้ว", L"ปักหมุดชั้นวางแล้ว", L"เลิกปักหมุดแล้ว", L"ล้างประวัติคลิปบอร์ดแล้ว", L"ล้างชั้นวางแล้ว" },
+    { L"โฟลเดอร์", L"ลิงก์เว็บ", L" ตัวอักษร", L"เพิ่มจากคลิปบอร์ดแล้ว", L"ไม่มีข้อมูลใหม่ในคลิปบอร์ด", L"คัดลอกไปยังคลิปบอร์ดแล้ว", L" รายการ", L" รายการ", L"คัดลอกรูปภาพแล้ว", L"คัดลอกข้อความแล้ว", L"คัดลอกไฟล์แล้ว", L"วางรูปภาพแล้ว", L"วางข้อความแล้ว", L"วางไฟล์แล้ว", L"+ วาง", L"ชั้นวาง", L"ปล่อยเพื่อพักไฟล์", L"วางไฟล์ รูปภาพ หรือข้อความ", L"หรือคลิกวางจากคลิปบอร์ด", L"คลิปบอร์ด", L"ชั้นวางไฟล์", L"คลิปบอร์ด (Win+V)", L"ทั้งหมด", L"ข้อความ", L"รูปภาพ", L"ไฟล์", L"เสียง", L"ไม่มีรายการในหมวดหมู่นี้", L"ประวัติคลิปบอร์ดว่างเปล่า", L"วางไฟล์ รูปภาพ หรือข้อความที่นี่", L"คลิกเพื่อวาง • ลากเพื่อปล่อย", L"+ เพิ่มอีก", L"ลากไปยังแอปปลายทาง", L"ลากทั้งหมด (", L" รายการ)", L"รูปภาพ", L" ไฟล์", L" ไฟล์", L"ตัดไฟล์แล้ว", L"เนื้อหาที่ได้รับการปกป้อง", L"ส่วนตัว", L"ตัดข้อความแล้ว", L"รูปภาพจากคลิปบอร์ด", L"ตัดรูปภาพแล้ว", L"ปักหมุดชั้นวางแล้ว", L"เลิกปักหมุดแล้ว", L"ล้างประวัติคลิปบอร์ดแล้ว", L"ล้างชั้นวางแล้ว", L"กำลังสร้าง ZIP…", L"สร้าง ZIP แล้ว", L" รายการถูกข้าม", L"ส่งออก ZIP ไม่สำเร็จ", L"ยกเลิกการส่งออก ZIP แล้ว", L"ไฟล์ใหญ่เกินไปหรืออ่านไม่ได้: ไม่ได้เพิ่ม", L"ปล่อยเหนือโฟลเดอร์", L"ไม่พบปลายทาง: บันทึก ZIP ในโฟลเดอร์ส่งออกแล้ว", L"คลิกเพื่อส่งออกเป็น ZIP หรือลากไปยังโฟลเดอร์" },
     // uk (Українська)
-    { L"Папка", L"Вебпосилання", L" симв.", L"Додано з буфера", L"У буфері немає нового", L"Скопійовано в буфер", L" ел.", L" ел.", L"Зображення скопійовано", L"Текст скопійовано", L"Файли скопійовано", L"Зображення вставлено", L"Текст вставлено", L"Файли вставлено", L"+ Кинути", L"Полиця", L"Відпустіть для додавання", L"Перетягніть файли, фото чи текст", L"Або вставте з буфера обміну", L"Буфер обміну", L"Полиця", L"Буфер (Win+V)", L"Усі", L"Текст", L"Фото", L"Файли", L"Аудіо", L"У цій категорії немає елементів", L"Історія буфера обміну порожня", L"Перетягніть файли, фото чи текст сюди", L"Клік — вставити • Перетягніть — кинути", L"+ Додати ще", L"Перетягніть у потрібну програму", L"Перетягнути все (", L" ел.)", L"Зображення", L" файл", L" файлів", L"Файли вирізано", L"Захищений вміст", L"Приватно", L"Текст вирізано", L"Зображення з буфера", L"Зображення вирізано", L"Полицю закріплено", L"Полицю відкріплено", L"Історію буфера очищено", L"Полицю очищено" },
+    { L"Папка", L"Вебпосилання", L" симв.", L"Додано з буфера", L"У буфері немає нового", L"Скопійовано в буфер", L" ел.", L" ел.", L"Зображення скопійовано", L"Текст скопійовано", L"Файли скопійовано", L"Зображення вставлено", L"Текст вставлено", L"Файли вставлено", L"+ Кинути", L"Полиця", L"Відпустіть для додавання", L"Перетягніть файли, фото чи текст", L"Або вставте з буфера обміну", L"Буфер обміну", L"Полиця", L"Буфер (Win+V)", L"Усі", L"Текст", L"Фото", L"Файли", L"Аудіо", L"У цій категорії немає елементів", L"Історія буфера обміну порожня", L"Перетягніть файли, фото чи текст сюди", L"Клік — вставити • Перетягніть — кинути", L"+ Додати ще", L"Перетягніть у потрібну програму", L"Перетягнути все (", L" ел.)", L"Зображення", L" файл", L" файлів", L"Файли вирізано", L"Захищений вміст", L"Приватно", L"Текст вирізано", L"Зображення з буфера", L"Зображення вирізано", L"Полицю закріплено", L"Полицю відкріплено", L"Історію буфера очищено", L"Полицю очищено", L"Створення ZIP…", L"ZIP створено", L" пропущено", L"Не вдалося створити ZIP", L"Експорт у ZIP скасовано", L"Файл завеликий або не читається: не додано", L"Відпустіть над текою", L"Призначення не знайдено: ZIP збережено в теці експорту", L"Натисніть, щоб експортувати в ZIP, або перетягніть у теку" },
     // sv (Svenska)
-    { L"Mapp", L"Webblänk", L" tecken", L"Tillagd från urklipp", L"Inget nytt i urklipp", L"Kopierad till urklipp", L" objekt", L" objekt", L"Bild kopierad", L"Text kopierad", L"Filer kopierade", L"Bild inklistrad", L"Text inklistrad", L"Filer inklistrade", L"+ Släpp", L"Hylla", L"Släpp för att spara", L"Släpp filer, bilder eller text", L"Eller klistra in från urklipp", L"Urklipp", L"Släpphylla", L"Urklipp (Win+V)", L"Alla", L"Text", L"Bilder", L"Filer", L"Ljud", L"Inga objekt i denna kategori", L"Urklippshistoriken är tom", L"Släpp filer, bilder eller text här", L"Klicka för att klistra in • Dra för att släppa", L"+ Lägg till mer", L"Dra till målappen", L"Dra alla (", L" objekt)", L"Bild", L" fil", L" filer", L"Filer urklippta", L"Skyddat innehåll", L"Privat", L"Text urklippt", L"Urklippsbild", L"Bild urklippt", L"Hylla fäst", L"Hylla lossad", L"Urklippshistoriken rensad", L"Hyllan rensad" },
+    { L"Mapp", L"Webblänk", L" tecken", L"Tillagd från urklipp", L"Inget nytt i urklipp", L"Kopierad till urklipp", L" objekt", L" objekt", L"Bild kopierad", L"Text kopierad", L"Filer kopierade", L"Bild inklistrad", L"Text inklistrad", L"Filer inklistrade", L"+ Släpp", L"Hylla", L"Släpp för att spara", L"Släpp filer, bilder eller text", L"Eller klistra in från urklipp", L"Urklipp", L"Släpphylla", L"Urklipp (Win+V)", L"Alla", L"Text", L"Bilder", L"Filer", L"Ljud", L"Inga objekt i denna kategori", L"Urklippshistoriken är tom", L"Släpp filer, bilder eller text här", L"Klicka för att klistra in • Dra för att släppa", L"+ Lägg till mer", L"Dra till målappen", L"Dra alla (", L" objekt)", L"Bild", L" fil", L" filer", L"Filer urklippta", L"Skyddat innehåll", L"Privat", L"Text urklippt", L"Urklippsbild", L"Bild urklippt", L"Hylla fäst", L"Hylla lossad", L"Urklippshistoriken rensad", L"Hyllan rensad", L"Skapar ZIP…", L"ZIP skapad", L" överhoppade", L"ZIP-exporten misslyckades", L"ZIP-exporten avbröts", L"Filen är för stor eller oläsbar: inte tillagd", L"Släpp över en mapp", L"Målet hittades inte: ZIP sparad i exportmappen", L"Klicka för att exportera som ZIP eller dra till en mapp" },
     // cs (Čeština)
-    { L"Složka", L"Webový odkaz", L" znaků", L"Přidáno ze schránky", L"Ve schránce nic nového", L"Zkopírováno do schránky", L" pol.", L" pol.", L"Obrázek zkopírován", L"Text zkopírován", L"Soubory zkopírovány", L"Obrázek vložen", L"Text vložen", L"Soubory vloženy", L"+ Pustit", L"Polička", L"Pusťte pro uložení", L"Přetáhněte soubory, obrázky nebo text", L"Nebo klikněte pro vložení ze schránky", L"Schránka", L"Polička", L"Schránka (Win+V)", L"Vše", L"Text", L"Obrázky", L"Soubory", L"Audio", L"V této kategorii nic není", L"Historie schránky je prázdná", L"Sem přetáhněte soubory, obrázky nebo text", L"Kliknutím vložíte • Přetažením pustíte", L"+ Přidat další", L"Přetáhněte do cílové aplikace", L"Přetáhnout vše (", L" pol.)", L"Obrázek", L" soubor", L" souborů", L"Soubory vyjmuty", L"Chráněný obsah", L"Soukromé", L"Text vyjmut", L"Obrázek ze schránky", L"Obrázek vyjmut", L"Polička připnuta", L"Polička odepnuta", L"Historie schránky vymazána", L"Polička vyprázdněna" },
+    { L"Složka", L"Webový odkaz", L" znaků", L"Přidáno ze schránky", L"Ve schránce nic nového", L"Zkopírováno do schránky", L" pol.", L" pol.", L"Obrázek zkopírován", L"Text zkopírován", L"Soubory zkopírovány", L"Obrázek vložen", L"Text vložen", L"Soubory vloženy", L"+ Pustit", L"Polička", L"Pusťte pro uložení", L"Přetáhněte soubory, obrázky nebo text", L"Nebo klikněte pro vložení ze schránky", L"Schránka", L"Polička", L"Schránka (Win+V)", L"Vše", L"Text", L"Obrázky", L"Soubory", L"Audio", L"V této kategorii nic není", L"Historie schránky je prázdná", L"Sem přetáhněte soubory, obrázky nebo text", L"Kliknutím vložíte • Přetažením pustíte", L"+ Přidat další", L"Přetáhněte do cílové aplikace", L"Přetáhnout vše (", L" pol.)", L"Obrázek", L" soubor", L" souborů", L"Soubory vyjmuty", L"Chráněný obsah", L"Soukromé", L"Text vyjmut", L"Obrázek ze schránky", L"Obrázek vyjmut", L"Polička připnuta", L"Polička odepnuta", L"Historie schránky vymazána", L"Polička vyprázdněna", L"Vytváření ZIP…", L"ZIP vytvořen", L" přeskočeno", L"Export ZIP selhal", L"Export ZIP zrušen", L"Soubor je příliš velký nebo nečitelný: nepřidán", L"Pusťte nad složkou", L"Cíl nenalezen: ZIP uložen do složky exportu", L"Kliknutím exportujte do ZIP, nebo přetáhněte do složky" },
     // ro (Română)
-    { L"Folder", L"Link web", L" caract.", L"Adăugat din clipboard", L"Nimic nou în clipboard", L"Copiat în clipboard", L" elem.", L" elem.", L"Imagine copiată", L"Text copiat", L"Fișiere copiate", L"Imagine lipită", L"Text lipit", L"Fișiere lipite", L"+ Plasează", L"Raft", L"Eliberează pentru salvare", L"Trage fișiere, imagini sau text", L"Sau apasă pentru a lipi din clipboard", L"Clipboard", L"Raft", L"Clipboard (Win+V)", L"Toate", L"Text", L"Imagini", L"Fișiere", L"Audio", L"Niciun element în această categorie", L"Istoricul clipboard este gol", L"Trage fișiere, imagini sau text aici", L"Clic pentru lipire • Trage pentru plasare", L"+ Adaugă mai multe", L"Trage în aplicația țintă", L"Trage toate (", L" elem.)", L"Imagine", L" fișier", L" fișiere", L"Fișiere decupate", L"Conținut protejat", L"Privat", L"Text decupat", L"Imagine din clipboard", L"Imagine decupată", L"Raft fixat", L"Raft eliberat", L"Istoricul clipboard a fost șters", L"Raftul a fost golit" },
+    { L"Folder", L"Link web", L" caract.", L"Adăugat din clipboard", L"Nimic nou în clipboard", L"Copiat în clipboard", L" elem.", L" elem.", L"Imagine copiată", L"Text copiat", L"Fișiere copiate", L"Imagine lipită", L"Text lipit", L"Fișiere lipite", L"+ Plasează", L"Raft", L"Eliberează pentru salvare", L"Trage fișiere, imagini sau text", L"Sau apasă pentru a lipi din clipboard", L"Clipboard", L"Raft", L"Clipboard (Win+V)", L"Toate", L"Text", L"Imagini", L"Fișiere", L"Audio", L"Niciun element în această categorie", L"Istoricul clipboard este gol", L"Trage fișiere, imagini sau text aici", L"Clic pentru lipire • Trage pentru plasare", L"+ Adaugă mai multe", L"Trage în aplicația țintă", L"Trage toate (", L" elem.)", L"Imagine", L" fișier", L" fișiere", L"Fișiere decupate", L"Conținut protejat", L"Privat", L"Text decupat", L"Imagine din clipboard", L"Imagine decupată", L"Raft fixat", L"Raft eliberat", L"Istoricul clipboard a fost șters", L"Raftul a fost golit", L"Se creează ZIP…", L"ZIP creat", L" omise", L"Exportul ZIP a eșuat", L"Export ZIP anulat", L"Fișier prea mare sau ilizibil: neadăugat", L"Eliberați deasupra unui folder", L"Destinație negăsită: ZIP salvat în folderul de export", L"Clic pentru export ZIP sau trageți într-un folder" },
     // hu (Magyar)
-    { L"Mappa", L"Webhivatkozás", L" karakter", L"Vágólapról hozzáadva", L"Nincs új elem a vágólapon", L"Vágólapra másolva", L" elem", L" elem", L"Kép másolva", L"Szöveg másolva", L"Fájlok másolva", L"Kép beillesztve", L"Szöveg beillesztve", L"Fájlok beillesztve", L"+ Dobás", L"Polc", L"Engedd el a mentéshez", L"Húzz ide fájlokat, képeket, szöveget", L"Vagy illessz be a vágólapról", L"Vágólap", L"Polc", L"Vágólap (Win+V)", L"Mind", L"Szöveg", L"Képek", L"Fájlok", L"Hang", L"Nincs elem ebben a kategóriában", L"A vágólap előzménye üres", L"Húzz ide fájlokat, képeket vagy szöveget", L"Kattintás: beillesztés • Húzás: áthelyezés", L"+ Továbbiak hozzáadása", L"Húzd a célalkalmazásba", L"Összes húzása (", L" elem)", L"Kép", L" fájl", L" fájl", L"Fájlok kivágva", L"Védett tartalom", L"Privát", L"Szöveg kivágva", L"Vágólap kép", L"Kép kivágva", L"Polc rögzítve", L"Rögzítés feloldva", L"Vágólap előzménye törölve", L"Polc kiürítve" },
+    { L"Mappa", L"Webhivatkozás", L" karakter", L"Vágólapról hozzáadva", L"Nincs új elem a vágólapon", L"Vágólapra másolva", L" elem", L" elem", L"Kép másolva", L"Szöveg másolva", L"Fájlok másolva", L"Kép beillesztve", L"Szöveg beillesztve", L"Fájlok beillesztve", L"+ Dobás", L"Polc", L"Engedd el a mentéshez", L"Húzz ide fájlokat, képeket, szöveget", L"Vagy illessz be a vágólapról", L"Vágólap", L"Polc", L"Vágólap (Win+V)", L"Mind", L"Szöveg", L"Képek", L"Fájlok", L"Hang", L"Nincs elem ebben a kategóriában", L"A vágólap előzménye üres", L"Húzz ide fájlokat, képeket vagy szöveget", L"Kattintás: beillesztés • Húzás: áthelyezés", L"+ Továbbiak hozzáadása", L"Húzd a célalkalmazásba", L"Összes húzása (", L" elem)", L"Kép", L" fájl", L" fájl", L"Fájlok kivágva", L"Védett tartalom", L"Privát", L"Szöveg kivágva", L"Vágólap kép", L"Kép kivágva", L"Polc rögzítve", L"Rögzítés feloldva", L"Vágólap előzménye törölve", L"Polc kiürítve", L"ZIP készítése…", L"ZIP elkészült", L" kihagyva", L"A ZIP exportálása sikertelen", L"ZIP exportálás megszakítva", L"A fájl túl nagy vagy olvashatatlan: nem lett hozzáadva", L"Engedje el egy mappa felett", L"A cél nem található: a ZIP az exportmappába került", L"Kattintson a ZIP exporthoz, vagy húzza egy mappára" },
     // el (Ελληνικά)
-    { L"Φάκελος", L"Σύνδεσμος", L" χαρ.", L"Προστέθηκε από το πρόχειρο", L"Τίποτα νέο στο πρόχειρο", L"Αντιγράφηκε στο πρόχειρο", L" στοιχ.", L" στοιχ.", L"Αντιγραφή εικόνας", L"Αντιγραφή κειμένου", L"Αντιγραφή αρχείων", L"Επικόλληση εικόνας", L"Επικόλληση κειμένου", L"Επικόλληση αρχείων", L"+ Απόθεση", L"Ράφι", L"Αφήστε για αποθήκευση", L"Σύρετε αρχεία, εικόνες ή κείμενο", L"Ή επικολλήστε από το πρόχειρο", L"Πρόχειρο", L"Ράφι", L"Πρόχειρο (Win+V)", L"Όλα", L"Κείμενο", L"Εικόνες", L"Αρχεία", L"Ήχος", L"Κανένα στοιχείο στην κατηγορία", L"Το ιστορικό προχείρου είναι κενό", L"Αποθέστε αρχεία, εικόνες ή κείμενο εδώ", L"Κλικ για επικόλληση • Σύρετε για απόθεση", L"+ Προσθήκη κι άλλων", L"Σύρετε στην εφαρμογή προορισμού", L"Σύρετε όλα (", L" στοιχ.)", L"Εικόνα", L" αρχείο", L" αρχεία", L"Αποκοπή αρχείων", L"Προστατευμένο", L"Ιδιωτικό", L"Αποκοπή κειμένου", L"Εικόνα προχείρου", L"Αποκοπή εικόνας", L"Καρφιτσώθηκε", L"Ξεκαρφιτσώθηκε", L"Το ιστορικό προχείρου διαγράφηκε", L"Το ράφι καθαρίστηκε" },
+    { L"Φάκελος", L"Σύνδεσμος", L" χαρ.", L"Προστέθηκε από το πρόχειρο", L"Τίποτα νέο στο πρόχειρο", L"Αντιγράφηκε στο πρόχειρο", L" στοιχ.", L" στοιχ.", L"Αντιγραφή εικόνας", L"Αντιγραφή κειμένου", L"Αντιγραφή αρχείων", L"Επικόλληση εικόνας", L"Επικόλληση κειμένου", L"Επικόλληση αρχείων", L"+ Απόθεση", L"Ράφι", L"Αφήστε για αποθήκευση", L"Σύρετε αρχεία, εικόνες ή κείμενο", L"Ή επικολλήστε από το πρόχειρο", L"Πρόχειρο", L"Ράφι", L"Πρόχειρο (Win+V)", L"Όλα", L"Κείμενο", L"Εικόνες", L"Αρχεία", L"Ήχος", L"Κανένα στοιχείο στην κατηγορία", L"Το ιστορικό προχείρου είναι κενό", L"Αποθέστε αρχεία, εικόνες ή κείμενο εδώ", L"Κλικ για επικόλληση • Σύρετε για απόθεση", L"+ Προσθήκη κι άλλων", L"Σύρετε στην εφαρμογή προορισμού", L"Σύρετε όλα (", L" στοιχ.)", L"Εικόνα", L" αρχείο", L" αρχεία", L"Αποκοπή αρχείων", L"Προστατευμένο", L"Ιδιωτικό", L"Αποκοπή κειμένου", L"Εικόνα προχείρου", L"Αποκοπή εικόνας", L"Καρφιτσώθηκε", L"Ξεκαρφιτσώθηκε", L"Το ιστορικό προχείρου διαγράφηκε", L"Το ράφι καθαρίστηκε", L"Δημιουργία ZIP…", L"Το ZIP δημιουργήθηκε", L" παραλείφθηκαν", L"Η εξαγωγή ZIP απέτυχε", L"Η εξαγωγή ZIP ακυρώθηκε", L"Αρχείο πολύ μεγάλο ή μη αναγνώσιμο: δεν προστέθηκε", L"Αφήστε πάνω σε φάκελο", L"Δεν βρέθηκε ο προορισμός: το ZIP αποθηκεύτηκε στον φάκελο εξαγωγής", L"Κλικ για εξαγωγή σε ZIP ή σύρετε σε φάκελο" },
     // he (עברית)
-    { L"תיקייה", L"קישור אינטרנט", L" תווים", L"נוסף מהלוח", L"אין תוכן חדש בלוח", L"הועתק ללוח", L" פריט", L" פריטים", L"התמונה הועתקה", L"הטקסט הועתק", L"הקבצים הועתקו", L"התמונה הודבקה", L"הטקסט הודבק", L"הקבצים הודבקו", L"+ שחרר", L"מדף", L"שחרר לשמירה", L"גרור קבצים, תמונות או טקסט", L"או לחץ להדבקה מהלוח", L"לוח", L"מדף גרירה", L"לוח (Win+V)", L"הכל", L"טקסט", L"תמונות", L"קבצים", L"שמע", L"אין פריטים בקטגוריה זו", L"היסטוריית הלוח ריקה", L"גרור לכאן קבצים, תמונות או טקסט", L"לחץ להדבקה • גרור לשחרור", L"+ הוסף עוד", L"גרור לאפליקציית היעד", L"גרור הכל (", L" פריטים)", L"תמונה", L" קובץ", L" קבצים", L"הקבצים נגזרו", L"תוכן מוגן", L"פרטי", L"הטקסט נגזר", L"תמונה מהלוח", L"התמונה נגזרה", L"המדף הוצמד", L"ההצמדה בוטלה", L"היסטוריית הלוח נוקתה", L"המדף נוקה" },
+    { L"תיקייה", L"קישור אינטרנט", L" תווים", L"נוסף מהלוח", L"אין תוכן חדש בלוח", L"הועתק ללוח", L" פריט", L" פריטים", L"התמונה הועתקה", L"הטקסט הועתק", L"הקבצים הועתקו", L"התמונה הודבקה", L"הטקסט הודבק", L"הקבצים הודבקו", L"+ שחרר", L"מדף", L"שחרר לשמירה", L"גרור קבצים, תמונות או טקסט", L"או לחץ להדבקה מהלוח", L"לוח", L"מדף גרירה", L"לוח (Win+V)", L"הכל", L"טקסט", L"תמונות", L"קבצים", L"שמע", L"אין פריטים בקטגוריה זו", L"היסטוריית הלוח ריקה", L"גרור לכאן קבצים, תמונות או טקסט", L"לחץ להדבקה • גרור לשחרור", L"+ הוסף עוד", L"גרור לאפליקציית היעד", L"גרור הכל (", L" פריטים)", L"תמונה", L" קובץ", L" קבצים", L"הקבצים נגזרו", L"תוכן מוגן", L"פרטי", L"הטקסט נגזר", L"תמונה מהלוח", L"התמונה נגזרה", L"המדף הוצמד", L"ההצמדה בוטלה", L"היסטוריית הלוח נוקתה", L"המדף נוקה", L"יוצר ZIP…", L"ה-ZIP נוצר", L" דולגו", L"ייצוא ה-ZIP נכשל", L"ייצוא ה-ZIP בוטל", L"הקובץ גדול מדי או לא קריא: לא נוסף", L"שחררו מעל תיקייה", L"היעד לא נמצא: ה-ZIP נשמר בתיקיית הייצוא", L"לחצו לייצוא ל-ZIP או גררו לתיקייה" },
     // da (Dansk)
-    { L"Mappe", L"Weblink", L" tegn", L"Tilføjet fra udklipsholder", L"Intet nyt i udklipsholder", L"Kopieret til udklipsholder", L" element", L" elementer", L"Billede kopieret", L"Tekst kopieret", L"Filer kopieret", L"Billede indsat", L"Tekst indsat", L"Filer indsat", L"+ Slip", L"Hylde", L"Slip for at gemme", L"Slip filer, billeder eller tekst", L"Eller klik for at indsætte fra udklipsholder", L"Udklipsholder", L"Sliphylde", L"Udklipsholder (Win+V)", L"Alle", L"Tekst", L"Billeder", L"Filer", L"Lyd", L"Ingen elementer i denne kategori", L"Udklipshistorikken er tom", L"Slip filer, billeder eller tekst her", L"Klik for at indsætte • Træk for at slippe", L"+ Tilføj flere", L"Træk til målappen", L"Træk alle (", L" elementer)", L"Billede", L" fil", L" filer", L"Filer klippet", L"Beskyttet indhold", L"Privat", L"Tekst klippet", L"Udklipsbillede", L"Billede klippet", L"Hylde fastgjort", L"Hylde frigjort", L"Udklipshistorik ryddet", L"Hylde ryddet" },
+    { L"Mappe", L"Weblink", L" tegn", L"Tilføjet fra udklipsholder", L"Intet nyt i udklipsholder", L"Kopieret til udklipsholder", L" element", L" elementer", L"Billede kopieret", L"Tekst kopieret", L"Filer kopieret", L"Billede indsat", L"Tekst indsat", L"Filer indsat", L"+ Slip", L"Hylde", L"Slip for at gemme", L"Slip filer, billeder eller tekst", L"Eller klik for at indsætte fra udklipsholder", L"Udklipsholder", L"Sliphylde", L"Udklipsholder (Win+V)", L"Alle", L"Tekst", L"Billeder", L"Filer", L"Lyd", L"Ingen elementer i denne kategori", L"Udklipshistorikken er tom", L"Slip filer, billeder eller tekst her", L"Klik for at indsætte • Træk for at slippe", L"+ Tilføj flere", L"Træk til målappen", L"Træk alle (", L" elementer)", L"Billede", L" fil", L" filer", L"Filer klippet", L"Beskyttet indhold", L"Privat", L"Tekst klippet", L"Udklipsbillede", L"Billede klippet", L"Hylde fastgjort", L"Hylde frigjort", L"Udklipshistorik ryddet", L"Hylde ryddet", L"Opretter ZIP…", L"ZIP oprettet", L" sprunget over", L"ZIP-eksport mislykkedes", L"ZIP-eksport annulleret", L"Filen er for stor eller ulæselig: ikke tilføjet", L"Slip over en mappe", L"Destinationen blev ikke fundet: ZIP gemt i eksportmappen", L"Klik for at eksportere som ZIP, eller træk til en mappe" },
     // fi (Suomi)
-    { L"Kansio", L"Verkkolinkki", L" merkkiä", L"Lisätty leikepöydältä", L"Ei uutta leikepöydällä", L"Kopioitu leikepöydälle", L" kohde", L" kohdetta", L"Kuva kopioitu", L"Teksti kopioitu", L"Tiedostot kopioitu", L"Kuva liitetty", L"Teksti liitetty", L"Tiedostot liitetty", L"+ Pudota", L"Hylly", L"Pudota tallentaaksesi", L"Pudota tiedostoja, kuvia tai tekstiä", L"Tai liitä leikepöydältä", L"Leikepöytä", L"Pudotushylly", L"Leikepöytä (Win+V)", L"Kaikki", L"Teksti", L"Kuvat", L"Tiedostot", L"Ääni", L"Ei kohteita tässä luokassa", L"Leikepöydän historia on tyhjä", L"Pudota tiedostoja, kuvia tai tekstiä tähän", L"Liitä napsauttamalla • Pudota vetämällä", L"+ Lisää kohteita", L"Vedä kohdesovellukseen", L"Vedä kaikki (", L" kohdetta)", L"Kuva", L" tiedosto", L" tiedostoa", L"Tiedostot leikattu", L"Suojattu sisältö", L"Yksityinen", L"Teksti leikattu", L"Leikepöytäkuva", L"Kuva leikattu", L"Hylly kiinnitetty", L"Kiinnitys poistettu", L"Leikepöydän historia tyhjennetty", L"Hylly tyhjennetty" },
+    { L"Kansio", L"Verkkolinkki", L" merkkiä", L"Lisätty leikepöydältä", L"Ei uutta leikepöydällä", L"Kopioitu leikepöydälle", L" kohde", L" kohdetta", L"Kuva kopioitu", L"Teksti kopioitu", L"Tiedostot kopioitu", L"Kuva liitetty", L"Teksti liitetty", L"Tiedostot liitetty", L"+ Pudota", L"Hylly", L"Pudota tallentaaksesi", L"Pudota tiedostoja, kuvia tai tekstiä", L"Tai liitä leikepöydältä", L"Leikepöytä", L"Pudotushylly", L"Leikepöytä (Win+V)", L"Kaikki", L"Teksti", L"Kuvat", L"Tiedostot", L"Ääni", L"Ei kohteita tässä luokassa", L"Leikepöydän historia on tyhjä", L"Pudota tiedostoja, kuvia tai tekstiä tähän", L"Liitä napsauttamalla • Pudota vetämällä", L"+ Lisää kohteita", L"Vedä kohdesovellukseen", L"Vedä kaikki (", L" kohdetta)", L"Kuva", L" tiedosto", L" tiedostoa", L"Tiedostot leikattu", L"Suojattu sisältö", L"Yksityinen", L"Teksti leikattu", L"Leikepöytäkuva", L"Kuva leikattu", L"Hylly kiinnitetty", L"Kiinnitys poistettu", L"Leikepöydän historia tyhjennetty", L"Hylly tyhjennetty", L"Luodaan ZIP…", L"ZIP luotu", L" ohitettu", L"ZIP-vienti epäonnistui", L"ZIP-vienti peruutettu", L"Tiedosto on liian suuri tai lukukelvoton: ei lisätty", L"Vapauta kansion päällä", L"Kohdetta ei löytynyt: ZIP tallennettu vientikansioon", L"Vie ZIP-tiedostoon napsauttamalla tai vedä kansioon" },
     // no (Norsk)
-    { L"Mappe", L"Nettlenke", L" tegn", L"Lagt til fra utklippstavle", L"Ingenting nytt på utklippstavlen", L"Kopiert til utklippstavle", L" element", L" elementer", L"Bilde kopiert", L"Tekst kopiert", L"Filer kopiert", L"Bilde limt inn", L"Tekst limt inn", L"Filer limt inn", L"+ Slipp", L"Hylle", L"Slipp for å lagre", L"Slipp filer, bilder eller tekst", L"Eller klikk for å lime inn fra utklippstavle", L"Utklippstavle", L"Slipphylle", L"Utklippstavle (Win+V)", L"Alle", L"Tekst", L"Bilder", L"Filer", L"Lyd", L"Ingen elementer i denne kategorien", L"Utklippshistorikken er tom", L"Slipp filer, bilder eller tekst her", L"Klikk for å lime inn • Dra for å slippe", L"+ Legg til flere", L"Dra til målappen", L"Dra alle (", L" elementer)", L"Bilde", L" fil", L" filer", L"Filer klippet ut", L"Beskyttet innhold", L"Privat", L"Tekst klippet ut", L"Utklippsbilde", L"Bilde klippet ut", L"Hylle festet", L"Hylle løsnet", L"Utklippshistorikk tømt", L"Hylle tømt" },
+    { L"Mappe", L"Nettlenke", L" tegn", L"Lagt til fra utklippstavle", L"Ingenting nytt på utklippstavlen", L"Kopiert til utklippstavle", L" element", L" elementer", L"Bilde kopiert", L"Tekst kopiert", L"Filer kopiert", L"Bilde limt inn", L"Tekst limt inn", L"Filer limt inn", L"+ Slipp", L"Hylle", L"Slipp for å lagre", L"Slipp filer, bilder eller tekst", L"Eller klikk for å lime inn fra utklippstavle", L"Utklippstavle", L"Slipphylle", L"Utklippstavle (Win+V)", L"Alle", L"Tekst", L"Bilder", L"Filer", L"Lyd", L"Ingen elementer i denne kategorien", L"Utklippshistorikken er tom", L"Slipp filer, bilder eller tekst her", L"Klikk for å lime inn • Dra for å slippe", L"+ Legg til flere", L"Dra til målappen", L"Dra alle (", L" elementer)", L"Bilde", L" fil", L" filer", L"Filer klippet ut", L"Beskyttet innhold", L"Privat", L"Tekst klippet ut", L"Utklippsbilde", L"Bilde klippet ut", L"Hylle festet", L"Hylle løsnet", L"Utklippshistorikk tømt", L"Hylle tømt", L"Oppretter ZIP…", L"ZIP opprettet", L" hoppet over", L"ZIP-eksport mislyktes", L"ZIP-eksport avbrutt", L"Filen er for stor eller uleselig: ikke lagt til", L"Slipp over en mappe", L"Fant ikke målet: ZIP lagret i eksportmappen", L"Klikk for å eksportere som ZIP, eller dra til en mappe" },
     // ms (Bahasa Melayu)
-    { L"Folder", L"Pautan Web", L" aksara", L"Ditambah daripada Papan Keratan", L"Tiada kandungan baharu", L"Disalin ke Papan Keratan", L" item", L" item", L"Imej Disalin", L"Teks Disalin", L"Fail Disalin", L"Imej Ditampal", L"Teks Ditampal", L"Fail Ditampal", L"+ Lepas", L"Rak", L"Lepaskan untuk simpan", L"Lepas fail, imej, teks", L"Atau klik tampal daripada Papan Keratan", L"Papan Keratan", L"Rak Lepas", L"Papan Keratan (Win+V)", L"Semua", L"Teks", L"Imej", L"Fail", L"Audio", L"Tiada item dalam kategori ini", L"Sejarah papan keratan kosong", L"Lepas fail, imej atau teks di sini", L"Klik untuk tampal • Seret untuk lepas", L"+ Tambah lagi", L"Seret ke aplikasi sasaran", L"Seret semua (", L" item)", L"Imej", L" fail", L" fail", L"Fail Dipotong", L"Kandungan dilindungi", L"Peribadi", L"Teks Dipotong", L"Imej papan keratan", L"Imej Dipotong", L"Rak Disemat", L"Sematan Dibuka", L"Sejarah papan keratan dikosongkan", L"Rak dikosongkan" }
+    { L"Folder", L"Pautan Web", L" aksara", L"Ditambah daripada Papan Keratan", L"Tiada kandungan baharu", L"Disalin ke Papan Keratan", L" item", L" item", L"Imej Disalin", L"Teks Disalin", L"Fail Disalin", L"Imej Ditampal", L"Teks Ditampal", L"Fail Ditampal", L"+ Lepas", L"Rak", L"Lepaskan untuk simpan", L"Lepas fail, imej, teks", L"Atau klik tampal daripada Papan Keratan", L"Papan Keratan", L"Rak Lepas", L"Papan Keratan (Win+V)", L"Semua", L"Teks", L"Imej", L"Fail", L"Audio", L"Tiada item dalam kategori ini", L"Sejarah papan keratan kosong", L"Lepas fail, imej atau teks di sini", L"Klik untuk tampal • Seret untuk lepas", L"+ Tambah lagi", L"Seret ke aplikasi sasaran", L"Seret semua (", L" item)", L"Imej", L" fail", L" fail", L"Fail Dipotong", L"Kandungan dilindungi", L"Peribadi", L"Teks Dipotong", L"Imej papan keratan", L"Imej Dipotong", L"Rak Disemat", L"Sematan Dibuka", L"Sejarah papan keratan dikosongkan", L"Rak dikosongkan", L"Mencipta ZIP…", L"ZIP dicipta", L" dilangkau", L"Eksport ZIP gagal", L"Eksport ZIP dibatalkan", L"Fail terlalu besar atau tidak boleh dibaca: tidak ditambah", L"Lepaskan di atas folder", L"Destinasi tidak ditemui: ZIP disimpan dalam folder eksport", L"Klik untuk eksport ZIP, atau seret ke folder" }
 };
 
 static const wchar_t* PickText(bool /*vi*/, const wchar_t* viText, const wchar_t* enText) {
@@ -616,7 +668,8 @@ static const wchar_t* PickText(bool /*vi*/, const wchar_t* viText, const wchar_t
     if (idx >= 2 && idx < 30 && enText) {
         for (size_t i = 0; i < kLocStringCount; ++i) {
             if (wcscmp(enText, kLocEnKeys[i]) == 0) {
-                return kLocExtraTables[idx - 2][i];
+                const wchar_t* translated = kLocExtraTables[idx - 2][i];
+                return translated ? translated : enText;
             }
         }
     }
@@ -730,6 +783,10 @@ static ModSettings ReadSettingsFromWindhawk() {
     else s.alertIslandPosition = AlertIslandPosition::Auto;
     s.showImageThumbnails = Wh_GetIntSetting(L"behaviorGroup.showImageThumbnails") != 0;
     s.hideInFullscreen    = Wh_GetIntSetting(L"behaviorGroup.hideInFullscreen") != 0;
+
+    s.zipEnabled = Wh_GetIntSetting(L"exportGroup.zipEnabled") != 0;
+    s.zipSaveAs  = Wh_GetIntSetting(L"exportGroup.zipSaveAs") != 0;
+    s.zipFolder  = readStr(L"exportGroup.zipFolder", L"");
 
     int maxItems = Wh_GetIntSetting(L"behaviorGroup.maxStagedItems");
     s.maxStagedItems = (maxItems >= 8) ? std::clamp<int>(maxItems, 8, 64) : 32;
@@ -869,9 +926,27 @@ static std::wstring GetTempStagingDir() {
     return userDir;
 }
 
+// Removes a folder that only holds plain files (the ZIP export work folder).
+static void RemoveFlatDirectory(const std::wstring& dir) {
+    if (dir.empty()) return;
+    WIN32_FIND_DATAW fd{};
+    HANDLE hFind = FindFirstFileW((dir + L"\\*").c_str(), &fd);
+    if (hFind != INVALID_HANDLE_VALUE) {
+        do {
+            if ((fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) == 0) {
+                DeleteFileW((dir + L"\\" + fd.cFileName).c_str());
+            }
+        } while (FindNextFileW(hFind, &fd));
+        FindClose(hFind);
+    }
+    RemoveDirectoryW(dir.c_str());
+}
+
 static void ClearStagingDirContents() {
     std::wstring dir = GetTempStagingDir();
     if (dir.empty()) return;
+    RemoveFlatDirectory(dir + L"\\zip-job");
+    RemoveFlatDirectory(dir + L"\\zip-drag");
     std::wstring pattern = dir + L"\\*";
     WIN32_FIND_DATAW fd{};
     HANDLE hFind = FindFirstFileW(pattern.c_str(), &fd);
@@ -2705,6 +2780,7 @@ static D2D1_RECT_F g_rcTabShelf{};
 static D2D1_RECT_F g_rcTabClip{};
 static D2D1_RECT_F g_rcHeaderDrag{};
 static D2D1_RECT_F g_rcFooterDragAll{};
+static D2D1_RECT_F g_rcFooterZip{};
 
 struct RowHitEntry {
     int itemIndex = -1;
@@ -2717,7 +2793,7 @@ static int g_hoverFilterIdx = -1;
 static int g_hoverRowAction = -1;
 static std::vector<RowHitEntry> g_rowHits;
 
-static int  g_hoverHeaderBtn = 0; // 1=close, 2=pin, 3=copy, 4=reveal, 5=paste, 6=dragAll, 7=min, 8=tabShelf, 9=tabClip
+static int  g_hoverHeaderBtn = 0; // 1=close, 2=pin, 3=copy, 4=reveal, 5=paste, 6=dragAll, 7=min, 8=tabShelf, 9=tabClip, 10=clearHist, 11=zip
 static int  g_hoverRowIdx    = -1;
 static int  g_hoverRowRemove = -1;
 
@@ -3142,7 +3218,7 @@ static void CaptureClipboardIntoList(std::vector<StagedItem>& target, int maxCap
 
 static void TriggerCopyPasteAlert(const std::wstring& icon, const std::wstring& title,
                                   const std::wstring& subtitle, const std::wstring& badge,
-                                  bool isCut, bool isPaste);
+                                  bool isCut, bool isPaste, bool force = false);
 
 static void WriteItemsToClipboard(const std::vector<StagedItem>& subset, bool showToast) {
     if (subset.empty()) return;
@@ -3251,16 +3327,1302 @@ static void PasteHistoryItemToPreviousWindow(int index) {
     SendInput(4, inputs, sizeof(INPUT));
 }
 
+// Opens the containing folder with the item selected
+static void RevealInExplorer(const std::wstring& path) {
+    if (PIDLIST_ABSOLUTE pidl = ILCreateFromPathW(path.c_str())) {
+        SHOpenFolderAndSelectItems(pidl, 0, nullptr, 0);
+        ILFree(pidl);
+    }
+}
+
 static void RevealItemInExplorer(const std::vector<StagedItem>& list, int index) {
     if (index < 0 || index >= static_cast<int>(list.size())) return;
     const auto& it = list[index];
     if (it.kind == StagedItemKind::File || it.kind == StagedItemKind::Folder ||
         it.kind == StagedItemKind::ImageBitmap) {
-        std::wstring arg = L"/select,\"" + it.pathOrText + L"\"";
-        ShellExecuteW(nullptr, L"open", L"explorer.exe", arg.c_str(), nullptr, SW_SHOWNORMAL);
+        RevealInExplorer(it.pathOrText);
     } else if (it.kind == StagedItemKind::UrlLink) {
         ShellExecuteW(nullptr, L"open", it.pathOrText.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
     }
+}
+
+// ---------------------------------------------------------------------------
+// 7b. ZIP Export Core (stored entries, UTF-8 names, ZIP64 above 4 GB)
+//     Runs on the export thread: it must not touch g_settings or the shelf lists.
+// ---------------------------------------------------------------------------
+struct ZipInput {
+    StagedItemKind kind = StagedItemKind::File;
+    std::wstring   pathOrText;          // Original path, or the text / URL itself
+    std::wstring   readPath;            // File to read (a hard link for staged temporary files)
+    bool           isTempFile = false;
+};
+
+enum class ZipStatus { Ok, Cancelled, Empty, TooLarge, WriteFailed };
+
+struct ZipJob {
+    std::vector<ZipInput> inputs;
+    std::wstring textBase, imageBase, linkBase;   // Localized names for generated entries
+    std::wstring finalPath, partPath, workDir;
+    std::wstring folder;                 // Initial folder of the "Save As" dialog
+    bool         askSaveAs       = false;
+    bool         replaceExisting = false; // The dialog has already confirmed the overwrite
+    bool         revealResult    = true;  // Off after a drop: the target folder is already on screen
+    bool         locate          = false; // An empty file was dropped: find it, then fill it
+    bool         notFound        = false; // ...not found: the archive went to the export folder
+    std::wstring journal;                 // Records the files being created, for crash cleanup
+    std::wstring placeholder;             // Source of that empty file, in the staging folder
+    HANDLE       armed           = nullptr; // Signalled once the disks are being watched
+    ZipStatus    status    = ZipStatus::WriteFailed;
+    uint32_t     fileCount = 0;
+    uint32_t     skipped   = 0;
+};
+
+static std::atomic<bool> g_zipCancel{false};
+// Approximate progress of the running export: file bytes to copy / already copied
+static std::atomic<uint64_t> g_zipTotalBytes{0};
+static std::atomic<uint64_t> g_zipDoneBytes{0};
+
+static constexpr uint64_t kZip32Max      = 0xFFFFFFFEull;   // Above this, ZIP64 fields are used
+static constexpr uint64_t kZip64FileSize = 0xF0000000ull;   // Files this large may cross that limit
+static constexpr size_t   kZip32Entries  = 0xFFFE;
+
+static std::wstring ToExtendedPath(const std::wstring& p) {
+    if (p.rfind(L"\\\\?\\", 0) == 0) return p;
+    if (p.rfind(L"\\\\", 0) == 0) return L"\\\\?\\UNC\\" + p.substr(2);
+    if (p.size() >= 3 && p[1] == L':' && p[2] == L'\\') return L"\\\\?\\" + p;
+    return p;
+}
+
+static std::string ZipUtf8(const std::wstring& w) {
+    if (w.empty()) return {};
+    int need = WideCharToMultiByte(CP_UTF8, 0, w.data(), static_cast<int>(w.size()), nullptr, 0, nullptr, nullptr);
+    if (need <= 0) return {};
+    std::string out(static_cast<size_t>(need), '\0');
+    WideCharToMultiByte(CP_UTF8, 0, w.data(), static_cast<int>(w.size()), &out[0], need, nullptr, nullptr);
+    return out;
+}
+
+static uint32_t ZipCrc32(uint32_t crc, const BYTE* data, size_t size) {
+    static const std::array<uint32_t, 256> table = [] {
+        std::array<uint32_t, 256> t{};
+        for (uint32_t i = 0; i < 256; ++i) {
+            uint32_t c = i;
+            for (int k = 0; k < 8; ++k) c = (c & 1) ? (0xEDB88320u ^ (c >> 1)) : (c >> 1);
+            t[i] = c;
+        }
+        return t;
+    }();
+    crc = ~crc;
+    for (size_t i = 0; i < size; ++i) crc = table[(crc ^ data[i]) & 0xFF] ^ (crc >> 8);
+    return ~crc;
+}
+
+static void ZipDosTime(const FILETIME& ft, uint16_t& date, uint16_t& time) {
+    FILETIME local{};
+    WORD d = 0, t = 0;
+    if (!FileTimeToLocalFileTime(&ft, &local) || !FileTimeToDosDateTime(&local, &d, &t)) {
+        d = 0x21;   // 1980-01-01
+        t = 0;
+    }
+    date = d;
+    time = t;
+}
+
+static void ZipPut16(std::string& s, uint32_t v) {
+    s.push_back(static_cast<char>(v & 0xFF));
+    s.push_back(static_cast<char>((v >> 8) & 0xFF));
+}
+
+static void ZipPut32(std::string& s, uint32_t v) {
+    ZipPut16(s, v & 0xFFFF);
+    ZipPut16(s, v >> 16);
+}
+
+static void ZipPut64(std::string& s, uint64_t v) {
+    ZipPut32(s, static_cast<uint32_t>(v));
+    ZipPut32(s, static_cast<uint32_t>(v >> 32));
+}
+
+// 32-bit header field: all ones means "see the ZIP64 value"
+static uint32_t ZipClamp32(uint64_t v) {
+    return v > kZip32Max ? 0xFFFFFFFFu : static_cast<uint32_t>(v);
+}
+
+class ZipWriter {
+    struct Entry {
+        std::string name;
+        uint64_t size = 0, offset = 0;
+        uint32_t crc = 0;
+        uint16_t date = 0x21, time = 0;
+        bool isDir = false;
+        bool zip64 = false;             // 64-bit sizes in the local header
+    };
+
+    HANDLE             m_file = INVALID_HANDLE_VALUE;
+    uint64_t           m_offset = 0;
+    std::vector<Entry> m_entries;
+    ZipStatus          m_status = ZipStatus::Ok;
+
+    bool Write(const void* data, size_t size) {
+        if (m_status != ZipStatus::Ok) return false;
+        if (g_zipCancel.load()) { m_status = ZipStatus::Cancelled; return false; }
+        DWORD written = 0;
+        if (!WriteFile(m_file, data, static_cast<DWORD>(size), &written, nullptr) ||
+            written != static_cast<DWORD>(size)) {
+            m_status = g_zipCancel.load() ? ZipStatus::Cancelled : ZipStatus::WriteFailed;
+            return false;
+        }
+        m_offset += size;
+        return true;
+    }
+
+    bool SeekTo(uint64_t pos) {
+        LARGE_INTEGER li{};
+        li.QuadPart = static_cast<LONGLONG>(pos);
+        if (SetFilePointerEx(m_file, li, nullptr, FILE_BEGIN)) return true;
+        m_status = ZipStatus::WriteFailed;
+        return false;
+    }
+
+    // Drops a partially written entry (source file became unreadable).
+    void Rewind(uint64_t pos) {
+        if (!SeekTo(pos)) return;
+        if (!SetEndOfFile(m_file)) { m_status = ZipStatus::WriteFailed; return; }
+        m_offset = pos;
+    }
+
+    bool BeginEntry(Entry& e) {
+        if (m_status != ZipStatus::Ok) return false;
+        if (e.name.size() > 0xFFFF) {
+            m_status = ZipStatus::TooLarge;
+            return false;
+        }
+        e.offset = m_offset;
+        std::string h;
+        ZipPut32(h, 0x04034B50);
+        ZipPut16(h, e.zip64 ? 45 : 20);     // Version needed
+        ZipPut16(h, 0x0800);                // UTF-8 names
+        ZipPut16(h, 0);                     // Stored
+        ZipPut16(h, e.time);
+        ZipPut16(h, e.date);
+        ZipPut32(h, e.crc);                 // CRC and sizes are patched by EndEntry
+        ZipPut32(h, e.zip64 ? 0xFFFFFFFFu : static_cast<uint32_t>(e.size));
+        ZipPut32(h, e.zip64 ? 0xFFFFFFFFu : static_cast<uint32_t>(e.size));
+        ZipPut16(h, static_cast<uint32_t>(e.name.size()));
+        ZipPut16(h, e.zip64 ? 20 : 0);      // Extra field length
+        h += e.name;
+        if (e.zip64) {
+            ZipPut16(h, 0x0001);
+            ZipPut16(h, 16);
+            ZipPut64(h, e.size);
+            ZipPut64(h, e.size);
+        }
+        return Write(h.data(), h.size());
+    }
+
+    // Overwrites bytes already written (CRC and sizes of the current entry)
+    bool Patch(uint64_t pos, const std::string& data) {
+        DWORD written = 0;
+        if (!SeekTo(pos)) return false;
+        if (!WriteFile(m_file, data.data(), static_cast<DWORD>(data.size()), &written, nullptr) ||
+            written != static_cast<DWORD>(data.size())) {
+            m_status = ZipStatus::WriteFailed;
+            return false;
+        }
+        return true;
+    }
+
+    bool EndEntry(const Entry& e) {
+        // A file that grew past 4 GB while being read, without room for 64-bit sizes
+        if (!e.zip64 && e.size > kZip32Max) { m_status = ZipStatus::TooLarge; return false; }
+        std::string patch;
+        ZipPut32(patch, e.crc);
+        if (!e.zip64) {
+            ZipPut32(patch, static_cast<uint32_t>(e.size));
+            ZipPut32(patch, static_cast<uint32_t>(e.size));
+        }
+        if (!Patch(e.offset + 14, patch)) return false;
+        if (e.zip64) {
+            std::string sizes;
+            ZipPut64(sizes, e.size);
+            ZipPut64(sizes, e.size);
+            if (!Patch(e.offset + 30 + e.name.size() + 4, sizes)) return false;
+        }
+        if (!SeekTo(m_offset)) return false;
+        m_entries.push_back(e);
+        return true;
+    }
+
+public:
+    ZipWriter() = default;
+    ZipWriter(const ZipWriter&) = delete;
+    ZipWriter& operator=(const ZipWriter&) = delete;
+    ~ZipWriter() { Close(); }
+
+    bool Open(const std::wstring& path) {
+        m_file = CreateFileW(ToExtendedPath(path).c_str(), GENERIC_WRITE, 0, nullptr, CREATE_NEW,
+                             FILE_ATTRIBUTE_NORMAL, nullptr);
+        return m_file != INVALID_HANDLE_VALUE;
+    }
+
+    void Close() {
+        if (m_file != INVALID_HANDLE_VALUE) {
+            CloseHandle(m_file);
+            m_file = INVALID_HANDLE_VALUE;
+        }
+    }
+
+    bool      Failed() const { return m_status != ZipStatus::Ok; }
+    ZipStatus Status() const { return m_status; }
+    void      Abort(ZipStatus why) { if (m_status == ZipStatus::Ok) m_status = why; }
+
+    size_t EntryCount() const { return m_entries.size(); }
+    uint32_t FileCount() const {
+        uint32_t n = 0;
+        for (const auto& e : m_entries) if (!e.isDir) ++n;
+        return n;
+    }
+
+    // `name` must end with '/'.
+    bool AddDirectory(const std::string& name, const FILETIME& modified) {
+        Entry e;
+        e.name = name;
+        e.isDir = true;
+        ZipDosTime(modified, e.date, e.time);
+        return BeginEntry(e) && EndEntry(e);
+    }
+
+    bool AddMemory(const std::string& name, const std::string& data) {
+        Entry e;
+        e.name = name;
+        FILETIME now{};
+        GetSystemTimeAsFileTime(&now);
+        ZipDosTime(now, e.date, e.time);
+        e.size = data.size();
+        e.crc = ZipCrc32(0, reinterpret_cast<const BYTE*>(data.data()), data.size());
+        return BeginEntry(e) && Write(data.data(), data.size()) && EndEntry(e);
+    }
+
+    // Returns false with Failed() == false when the source cannot be read: the
+    // archive stays valid and simply does not contain that file.
+    bool AddFile(const std::string& name, const std::wstring& path) {
+        if (Failed()) return false;
+        HANDLE in = CreateFileW(ToExtendedPath(path).c_str(), GENERIC_READ,
+                                FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+                                nullptr, OPEN_EXISTING,
+                                FILE_ATTRIBUTE_NORMAL | FILE_FLAG_SEQUENTIAL_SCAN, nullptr);
+        if (in == INVALID_HANDLE_VALUE) return false;
+
+        BY_HANDLE_FILE_INFORMATION info{};
+        if (!GetFileInformationByHandle(in, &info)) {
+            CloseHandle(in);
+            return false;
+        }
+        Entry e;
+        e.name = name;
+        e.zip64 = ((static_cast<uint64_t>(info.nFileSizeHigh) << 32) | info.nFileSizeLow) >= kZip64FileSize;
+        ZipDosTime(info.ftLastWriteTime, e.date, e.time);
+        const uint64_t start = m_offset;
+        bool ok = BeginEntry(e);
+        bool readFailed = false;
+        std::vector<BYTE> buf(256 * 1024);
+        while (ok) {
+            if (g_zipCancel.load()) { m_status = ZipStatus::Cancelled; ok = false; break; }
+            DWORD got = 0;
+            if (!ReadFile(in, buf.data(), static_cast<DWORD>(buf.size()), &got, nullptr)) {
+                readFailed = true;
+                break;
+            }
+            if (got == 0) break;
+            e.crc = ZipCrc32(e.crc, buf.data(), got);
+            e.size += got;
+            ok = Write(buf.data(), got);
+            if (ok) g_zipDoneBytes += got;
+        }
+        CloseHandle(in);
+
+        if (readFailed) {
+            if (g_zipCancel.load()) m_status = ZipStatus::Cancelled;
+            else Rewind(start);
+            return false;
+        }
+        return ok && EndEntry(e);
+    }
+
+    bool Finish() {
+        if (Failed()) return false;
+        const uint64_t dirStart = m_offset;
+        for (const auto& e : m_entries) {
+            // ZIP64 extra field: only the values that do not fit, in this order
+            std::string extra;
+            if (e.size > kZip32Max) {
+                ZipPut64(extra, e.size);
+                ZipPut64(extra, e.size);
+            }
+            if (e.offset > kZip32Max) ZipPut64(extra, e.offset);
+            const uint32_t version = (e.zip64 || !extra.empty()) ? 45 : 20;
+
+            std::string h;
+            ZipPut32(h, 0x02014B50);
+            ZipPut16(h, version);           // Version made by
+            ZipPut16(h, version);           // Version needed
+            ZipPut16(h, 0x0800);
+            ZipPut16(h, 0);
+            ZipPut16(h, e.time);
+            ZipPut16(h, e.date);
+            ZipPut32(h, e.crc);
+            ZipPut32(h, ZipClamp32(e.size));
+            ZipPut32(h, ZipClamp32(e.size));
+            ZipPut16(h, static_cast<uint32_t>(e.name.size()));
+            ZipPut16(h, extra.empty() ? 0 : static_cast<uint32_t>(extra.size() + 4));
+            ZipPut16(h, 0);                 // Comment
+            ZipPut16(h, 0);                 // Disk
+            ZipPut16(h, 0);                 // Internal attributes
+            ZipPut32(h, e.isDir ? 0x10u : 0x20u);
+            ZipPut32(h, ZipClamp32(e.offset));
+            h += e.name;
+            if (!extra.empty()) {
+                ZipPut16(h, 0x0001);
+                ZipPut16(h, static_cast<uint32_t>(extra.size()));
+                h += extra;
+            }
+            if (!Write(h.data(), h.size())) return false;
+        }
+
+        const uint64_t dirSize = m_offset - dirStart;
+        const uint64_t count = m_entries.size();
+        std::string end;
+        if (count > kZip32Entries || dirSize > kZip32Max || dirStart > kZip32Max) {
+            const uint64_t record = m_offset;
+            ZipPut32(end, 0x06064B50);      // ZIP64 end of central directory
+            ZipPut64(end, 44);
+            ZipPut16(end, 45);
+            ZipPut16(end, 45);
+            ZipPut32(end, 0);
+            ZipPut32(end, 0);
+            ZipPut64(end, count);
+            ZipPut64(end, count);
+            ZipPut64(end, dirSize);
+            ZipPut64(end, dirStart);
+            ZipPut32(end, 0x07064B50);      // ...and its locator
+            ZipPut32(end, 0);
+            ZipPut64(end, record);
+            ZipPut32(end, 1);
+        }
+        const uint32_t shortCount = count > kZip32Entries ? 0xFFFFu : static_cast<uint32_t>(count);
+        ZipPut32(end, 0x06054B50);
+        ZipPut16(end, 0);
+        ZipPut16(end, 0);
+        ZipPut16(end, shortCount);
+        ZipPut16(end, shortCount);
+        ZipPut32(end, ZipClamp32(dirSize));
+        ZipPut32(end, ZipClamp32(dirStart));
+        ZipPut16(end, 0);
+        return Write(end.data(), end.size());
+    }
+};
+
+static std::wstring ZipTrimSlashes(std::wstring p) {
+    while (!p.empty() && (p.back() == L'\\' || p.back() == L'/')) p.pop_back();
+    return p;
+}
+
+static std::wstring ZipBaseName(const std::wstring& path) {
+    std::wstring p = ZipTrimSlashes(path);
+    size_t cut = p.find_last_of(L"\\/");
+    return cut == std::wstring::npos ? p : p.substr(cut + 1);
+}
+
+static std::wstring ZipCleanName(std::wstring name) {
+    name = ZipTrimSlashes(std::move(name));
+    for (wchar_t& ch : name) {
+        if (ch < 32 || ch == L'\\' || ch == L'/' || ch == L':') ch = L'_';
+    }
+    if (name.empty() || name == L"." || name == L"..") name = L"element";
+    return name;
+}
+
+// Case-insensitive uniqueness: "a.pdf", "a (2).pdf", "a (3).pdf"...
+static std::wstring ZipUniqueName(std::unordered_set<std::wstring>& used, const std::wstring& name, bool isFolder) {
+    size_t dot = isFolder ? std::wstring::npos : name.rfind(L'.');
+    if (dot == 0) dot = std::wstring::npos;
+    const std::wstring stem = name.substr(0, dot);
+    const std::wstring ext  = dot == std::wstring::npos ? L"" : name.substr(dot);
+    std::wstring candidate = name;
+    for (int n = 2; ; ++n) {
+        std::wstring key = candidate;
+        CharLowerBuffW(&key[0], static_cast<DWORD>(key.size()));
+        if (used.insert(key).second) return candidate;
+        candidate = stem + L" (" + std::to_wstring(n) + L")" + ext;
+    }
+}
+
+// Staged temporary files carry a technical prefix; give them readable names back.
+//   image_<tick>_<id>.png  ->  <imageBase>-N.png   (dropped / pasted bitmaps)
+//   <tick>_<index>_<name>  ->  <name>              (virtual files)
+static std::wstring ZipTempEntryName(const std::wstring& name, const std::wstring& imageBase, int& imageCount) {
+    auto skipNumber = [&name](size_t& pos) {
+        size_t first = pos;
+        while (pos < name.size() && name[pos] >= L'0' && name[pos] <= L'9') ++pos;
+        return pos > first;
+    };
+    size_t pos = 6;
+    if (name.rfind(L"image_", 0) == 0 && skipNumber(pos) && pos < name.size() && name[pos++] == L'_' &&
+        skipNumber(pos) && name.compare(pos, std::wstring::npos, L".png") == 0) {
+        return imageBase + L"-" + std::to_wstring(++imageCount) + L".png";
+    }
+    pos = 0;
+    if (skipNumber(pos) && pos < name.size() && name[pos++] == L'_' &&
+        skipNumber(pos) && pos < name.size() && name[pos++] == L'_' && pos < name.size()) {
+        return name.substr(pos);
+    }
+    return name;
+}
+
+// Windows Internet shortcut. Returns false when the "link" is really free text.
+static bool ZipBuildUrlFile(const std::wstring& url, std::string& out) {
+    for (wchar_t c : url) {
+        if (c <= 32 || iswspace(c)) return false;
+    }
+    std::string u = ZipUtf8(url);
+    if (u.size() >= 4 && (u[0] | 32) == 'w' && (u[1] | 32) == 'w' && (u[2] | 32) == 'w' && u[3] == '.') {
+        u.insert(0, "https://");
+    }
+    static const char* hex = "0123456789ABCDEF";
+    std::string enc;
+    for (unsigned char c : u) {
+        if (c < 0x80) {
+            enc.push_back(static_cast<char>(c));
+        } else {
+            enc.push_back('%');
+            enc.push_back(hex[c >> 4]);
+            enc.push_back(hex[c & 15]);
+        }
+    }
+    if (enc.size() > 2000) return false;   // Too long for an INI line
+    out = "[InternetShortcut]\r\nURL=" + enc + "\r\n";
+    return true;
+}
+
+static void ZipAddFolder(ZipWriter& zip, ZipJob& job, const std::wstring& diskDir,
+                         const std::string& zipDir, int depth) {
+    if (g_zipCancel.load()) zip.Abort(ZipStatus::Cancelled);
+    if (zip.Failed()) return;
+
+    WIN32_FIND_DATAW fd{};
+    HANDLE hFind = FindFirstFileW(ToExtendedPath(diskDir + L"\\*").c_str(), &fd);
+    if (hFind == INVALID_HANDLE_VALUE) {
+        ++job.skipped;
+        return;
+    }
+    WIN32_FILE_ATTRIBUTE_DATA fad{};
+    GetFileAttributesExW(ToExtendedPath(diskDir).c_str(), GetFileExInfoStandard, &fad);
+    zip.AddDirectory(zipDir, fad.ftLastWriteTime);
+
+    const std::wstring ownOutput = ToExtendedPath(job.partPath);
+    do {
+        if (zip.Failed()) break;
+        if (wcscmp(fd.cFileName, L".") == 0 || wcscmp(fd.cFileName, L"..") == 0) continue;
+        const std::wstring child = diskDir + L"\\" + fd.cFileName;
+        const std::string zipName = zipDir + ZipUtf8(fd.cFileName);
+        if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
+            // Never follow junctions / folder symlinks (they can loop). Cloud folders
+            // are reparse points too, but with other tags: those are followed.
+            const bool isLink = (fd.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT) &&
+                                (fd.dwReserved0 == IO_REPARSE_TAG_MOUNT_POINT ||
+                                 fd.dwReserved0 == IO_REPARSE_TAG_SYMLINK);
+            if (isLink || depth >= 64) ++job.skipped;
+            else ZipAddFolder(zip, job, child, zipName + "/", depth + 1);
+        } else {
+            // A staged folder may contain the destination itself: never zip our own output.
+            if (_wcsicmp(ToExtendedPath(child).c_str(), ownOutput.c_str()) == 0) continue;
+            if (job.replaceExisting &&
+                _wcsicmp(ToExtendedPath(child).c_str(), ToExtendedPath(job.finalPath).c_str()) == 0) continue;
+            if (!zip.AddFile(zipName, child) && !zip.Failed()) ++job.skipped;
+        }
+    } while (FindNextFileW(hFind, &fd));
+    FindClose(hFind);
+}
+
+// Total size of the files below a folder, following the same rules as ZipAddFolder
+static uint64_t ZipFolderBytes(const std::wstring& dir, int depth) {
+    WIN32_FIND_DATAW fd{};
+    HANDLE hFind = FindFirstFileW(ToExtendedPath(dir + L"\\*").c_str(), &fd);
+    if (hFind == INVALID_HANDLE_VALUE) return 0;
+    uint64_t total = 0;
+    do {
+        if (g_zipCancel.load()) break;
+        if (wcscmp(fd.cFileName, L".") == 0 || wcscmp(fd.cFileName, L"..") == 0) continue;
+        if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
+            const bool isLink = (fd.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT) &&
+                                (fd.dwReserved0 == IO_REPARSE_TAG_MOUNT_POINT ||
+                                 fd.dwReserved0 == IO_REPARSE_TAG_SYMLINK);
+            if (!isLink && depth < 64) total += ZipFolderBytes(dir + L"\\" + fd.cFileName, depth + 1);
+        } else {
+            total += (static_cast<uint64_t>(fd.nFileSizeHigh) << 32) | fd.nFileSizeLow;
+        }
+    } while (FindNextFileW(hFind, &fd));
+    FindClose(hFind);
+    return total;
+}
+
+static uint64_t ZipInputBytes(const ZipJob& job) {
+    uint64_t total = 0;
+    for (const auto& in : job.inputs) {
+        if (in.kind == StagedItemKind::TextSnippet || in.kind == StagedItemKind::UrlLink) continue;
+        WIN32_FILE_ATTRIBUTE_DATA fad{};
+        if (!GetFileAttributesExW(ToExtendedPath(in.readPath).c_str(), GetFileExInfoStandard, &fad)) continue;
+        if (fad.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
+            total += ZipFolderBytes(ZipTrimSlashes(in.readPath), 0);
+        } else {
+            total += (static_cast<uint64_t>(fad.nFileSizeHigh) << 32) | fad.nFileSizeLow;
+        }
+    }
+    return total;
+}
+
+// 0..99, or -1 while the size is not known yet
+static int ZipProgressPercent() {
+    const uint64_t total = g_zipTotalBytes.load();
+    if (total == 0) return -1;
+    return static_cast<int>(std::min<uint64_t>(99, g_zipDoneBytes.load() * 100 / total));
+}
+
+// Files being created in the user's folders are recorded, so that a crash or a power cut does
+// not leave them behind: they are removed at the next start.
+static void ZipJournalWrite(const ZipJob& job) {
+    if (job.journal.empty()) return;
+    std::wstring text = job.partPath + L"\n";
+    if (job.locate && !job.notFound) text += job.finalPath + L"\n";   // The dropped empty file
+    HANDLE file = CreateFileW(job.journal.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS,
+                              FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (file == INVALID_HANDLE_VALUE) return;
+    DWORD written = 0;
+    WriteFile(file, text.data(), static_cast<DWORD>(text.size() * sizeof(wchar_t)), &written, nullptr);
+    FlushFileBuffers(file);
+    CloseHandle(file);
+}
+
+// Removes only what the journal lists: partial archives, and placeholders that are still empty
+static void ZipRecoverLeftovers(const std::wstring& journal) {
+    HANDLE file = CreateFileW(journal.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING,
+                              FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (file == INVALID_HANDLE_VALUE) return;
+    std::vector<wchar_t> buf(32768);
+    DWORD got = 0;
+    if (!ReadFile(file, buf.data(), static_cast<DWORD>(buf.size() * sizeof(wchar_t)), &got, nullptr)) got = 0;
+    CloseHandle(file);
+
+    const std::wstring text(buf.data(), got / sizeof(wchar_t));
+    size_t start = 0;
+    for (size_t end = text.find(L'\n'); end != std::wstring::npos; end = text.find(L'\n', start)) {
+        const std::wstring path = text.substr(start, end - start);
+        start = end + 1;
+        if (path.size() < 5) continue;
+        const std::wstring ext = path.substr(path.size() - 4);
+        WIN32_FILE_ATTRIBUTE_DATA fad{};
+        if (path.compare(path.size() - 5, 5, L".part") == 0) {
+            DeleteFileW(ToExtendedPath(path).c_str());
+        } else if (_wcsicmp(ext.c_str(), L".zip") == 0 &&
+                   GetFileAttributesExW(ToExtendedPath(path).c_str(), GetFileExInfoStandard, &fad) &&
+                   fad.nFileSizeHigh == 0 && fad.nFileSizeLow == 0) {
+            DeleteFileW(ToExtendedPath(path).c_str());
+        }
+    }
+    DeleteFileW(journal.c_str());
+}
+
+// Writes job.partPath, then renames it to job.finalPath only if everything succeeded.
+static void RunZipJob(ZipJob& job) {
+    job.skipped = 0;
+    job.fileCount = 0;
+    g_zipTotalBytes = 0;
+    g_zipDoneBytes = 0;
+    g_zipTotalBytes = ZipInputBytes(job);
+    ZipWriter zip;
+    if (!zip.Open(job.partPath)) {
+        job.status = ZipStatus::WriteFailed;
+        return;
+    }
+    ZipJournalWrite(job);
+
+    std::unordered_set<std::wstring> used;
+    int textCount = 0, imageCount = 0, linkCount = 0;
+    for (const auto& in : job.inputs) {
+        if (g_zipCancel.load()) zip.Abort(ZipStatus::Cancelled);
+        if (zip.Failed()) break;
+
+        if (in.kind == StagedItemKind::TextSnippet || in.kind == StagedItemKind::UrlLink) {
+            std::string data;
+            std::wstring name;
+            if (in.kind == StagedItemKind::UrlLink && ZipBuildUrlFile(in.pathOrText, data)) {
+                name = job.linkBase + L"-" + std::to_wstring(++linkCount) + L".url";
+            } else {
+                name = job.textBase + L"-" + std::to_wstring(++textCount) + L".txt";
+                data = "\xEF\xBB\xBF" + ZipUtf8(in.pathOrText);
+            }
+            zip.AddMemory(ZipUtf8(ZipUniqueName(used, name, false)), data);
+            continue;
+        }
+
+        WIN32_FILE_ATTRIBUTE_DATA fad{};
+        if (!GetFileAttributesExW(ToExtendedPath(in.readPath).c_str(), GetFileExInfoStandard, &fad)) {
+            Wh_Log(L"ZIP: missing %s (error %lu)", in.pathOrText.c_str(), GetLastError());
+            ++job.skipped;
+            continue;
+        }
+        const bool isDir = (fad.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) != 0;
+        std::wstring name = ZipBaseName(in.pathOrText);
+        if (in.isTempFile) name = ZipTempEntryName(name, job.imageBase, imageCount);
+        name = ZipUniqueName(used, ZipCleanName(name), isDir);
+
+        if (isDir) {
+            ZipAddFolder(zip, job, ZipTrimSlashes(in.readPath), ZipUtf8(name) + "/", 0);
+        } else if (!zip.AddFile(ZipUtf8(name), in.readPath) && !zip.Failed()) {
+            Wh_Log(L"ZIP: unreadable %s (error %lu)", in.pathOrText.c_str(), GetLastError());
+            ++job.skipped;
+        }
+    }
+
+    if (zip.EntryCount() == 0) zip.Abort(ZipStatus::Empty);
+    zip.Finish();
+    job.status = zip.Status();
+    job.fileCount = zip.FileCount();
+    zip.Close();
+
+    if (job.status == ZipStatus::Ok &&
+        !MoveFileExW(ToExtendedPath(job.partPath).c_str(), ToExtendedPath(job.finalPath).c_str(),
+                     job.replaceExisting ? MOVEFILE_REPLACE_EXISTING : 0)) {
+        // The file being replaced may be briefly locked (target application, antivirus)
+        bool moved = false;
+        for (int i = 0; job.replaceExisting && !moved && i < 20 && !g_zipCancel.load(); ++i) {
+            Sleep(500);
+            moved = MoveFileExW(ToExtendedPath(job.partPath).c_str(), ToExtendedPath(job.finalPath).c_str(),
+                                MOVEFILE_REPLACE_EXISTING) != 0;
+        }
+        // Still locked: keep the finished archive under a neighbouring name
+        for (int n = 2; job.replaceExisting && !moved && n <= 20 && !g_zipCancel.load(); ++n) {
+            const std::wstring other = job.finalPath.substr(0, job.finalPath.size() - 4) +
+                                       L" (" + std::to_wstring(n) + L").zip";
+            moved = MoveFileExW(ToExtendedPath(job.partPath).c_str(), ToExtendedPath(other).c_str(), 0) != 0;
+            if (moved) job.finalPath = other;
+        }
+        if (!moved) job.status = ZipStatus::WriteFailed;
+    }
+    if (job.status != ZipStatus::Ok) DeleteFileW(ToExtendedPath(job.partPath).c_str());
+    if (!job.journal.empty()) DeleteFileW(job.journal.c_str());
+}
+
+// ---------------------------------------------------------------------------
+// 7c. ZIP Export Control (UI thread, except ZipThreadProc)
+// ---------------------------------------------------------------------------
+static std::unique_ptr<ZipJob> g_zipJob;
+static HANDLE                  g_zipThread   = nullptr;
+static DWORD                   g_zipThreadId = 0;
+static std::atomic<bool>       g_zipDialogOpen{false};
+static bool                    g_zipDragging = false;   // Archive button being dragged to a folder
+
+static bool IsZipExportRunning() { return g_zipThread != nullptr; }
+
+// "Save As" dialog, on the export thread. False when the user gave up or the dialog failed.
+static bool PickZipDestination(ZipJob& job) {
+    job.status = ZipStatus::WriteFailed;
+    const HRESULT hrCo = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED | COINIT_DISABLE_OLE1DDE);
+
+    // Invisible topmost owner, so that the dialog opens above the other windows
+    POINT pt{};
+    GetCursorPos(&pt);
+    MONITORINFO mi{ sizeof(mi) };
+    GetMonitorInfoW(MonitorFromPoint(pt, MONITOR_DEFAULTTONEAREST), &mi);
+    HWND owner = CreateWindowExW(WS_EX_TOPMOST | WS_EX_TOOLWINDOW, L"STATIC", L"", WS_POPUP,
+                                 mi.rcWork.left + (mi.rcWork.right - mi.rcWork.left) / 5,
+                                 mi.rcWork.top + (mi.rcWork.bottom - mi.rcWork.top) / 6,
+                                 0, 0, nullptr, nullptr, nullptr, nullptr);
+
+    IFileSaveDialog* dlg = nullptr;
+    HRESULT hr = CoCreateInstance(CLSID_FileSaveDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&dlg));
+    if (SUCCEEDED(hr) && dlg) {
+        const COMDLG_FILTERSPEC filter{ L"ZIP (*.zip)", L"*.zip" };
+        dlg->SetFileTypes(1, &filter);
+        dlg->SetDefaultExtension(L"zip");
+        const std::wstring name = ZipBaseName(job.finalPath);
+        dlg->SetFileName(name.c_str());
+        FILEOPENDIALOGOPTIONS options = 0;
+        dlg->GetOptions(&options);
+        dlg->SetOptions(options | FOS_FORCEFILESYSTEM | FOS_OVERWRITEPROMPT | FOS_NOCHANGEDIR);
+        IShellItem* folder = nullptr;
+        if (SUCCEEDED(SHCreateItemFromParsingName(job.folder.c_str(), nullptr, IID_PPV_ARGS(&folder))) && folder) {
+            dlg->SetFolder(folder);
+            folder->Release();
+        }
+
+        SetForegroundWindow(owner);
+        g_zipDialogOpen.store(true);
+        hr = g_zipCancel.load() ? HRESULT_FROM_WIN32(ERROR_CANCELLED) : dlg->Show(owner);
+        g_zipDialogOpen.store(false);
+
+        if (SUCCEEDED(hr)) {
+            IShellItem* item = nullptr;
+            hr = dlg->GetResult(&item);
+            if (SUCCEEDED(hr) && item) {
+                PWSTR path = nullptr;
+                hr = item->GetDisplayName(SIGDN_FILESYSPATH, &path);
+                if (SUCCEEDED(hr) && path) job.finalPath = path;
+                CoTaskMemFree(path);
+                item->Release();
+            }
+        }
+        dlg->Release();
+    }
+    if (owner) DestroyWindow(owner);
+    if (SUCCEEDED(hrCo)) CoUninitialize();
+
+    if (g_zipCancel.load() || hr == HRESULT_FROM_WIN32(ERROR_CANCELLED)) {
+        job.status = ZipStatus::Cancelled;
+        return false;
+    }
+    if (FAILED(hr)) {
+        Wh_Log(L"ZIP: Save As dialog failed (0x%08X)", static_cast<unsigned>(hr));
+        return false;
+    }
+    job.replaceExisting = true;
+    job.partPath = job.finalPath + L".part";
+    if (GetFileAttributesW(job.partPath.c_str()) != INVALID_FILE_ATTRIBUTES) {
+        job.partPath = job.finalPath + L"." + std::to_wstring(GetTickCount64()) + L".part";
+    }
+    return true;
+}
+
+// A candidate for the empty file that was dropped: "<stem>*.zip", outside the staging and cache folders
+static bool IsDroppedZipName(const std::wstring& fullPath, const std::wstring& stem) {
+    std::wstring lower = fullPath, name = stem;
+    for (wchar_t& c : lower) c = static_cast<wchar_t>(std::towlower(c));
+    for (wchar_t& c : name) c = static_cast<wchar_t>(std::towlower(c));
+    if (lower.find(L"\\zip-drag\\") != std::wstring::npos ||
+        lower.find(L"\\appdata\\local\\temp\\") != std::wstring::npos ||
+        lower.find(L"\\inetcache\\") != std::wstring::npos) {
+        return false;
+    }
+    const std::wstring leaf = lower.substr(lower.find_last_of(L'\\') + 1);
+    return leaf.size() >= name.size() + 4 && leaf.compare(0, name.size(), name) == 0 &&
+           leaf.compare(leaf.size() - 4, 4, L".zip") == 0;
+}
+
+// Owner of a file; false on volumes without file security (FAT, exFAT, some shares)
+static bool GetFileOwnerSid(const std::wstring& path, std::vector<BYTE>& sid) {
+    BYTE descriptor[512] = {};
+    DWORD needed = 0;
+    PSID owner = nullptr;
+    BOOL defaulted = FALSE;
+    if (!GetFileSecurityW(path.c_str(), OWNER_SECURITY_INFORMATION, descriptor, sizeof(descriptor), &needed) ||
+        !GetSecurityDescriptorOwner(descriptor, &owner, &defaulted) || !owner || !IsValidSid(owner)) {
+        return false;
+    }
+    const BYTE* bytes = static_cast<const BYTE*>(owner);
+    sid.assign(bytes, bytes + GetLengthSid(owner));
+    return true;
+}
+
+// Another user must not be able to plant an empty file of the same name and receive the
+// archive. A short-lived probe beside the candidate shows who owns a file that we create there.
+static bool IsOwnDroppedFile(const std::wstring& candidate) {
+    const std::wstring probe =
+        ToExtendedPath(candidate + L"." + std::to_wstring(GetTickCount64()) + L".tmp");
+    HANDLE file = CreateFileW(probe.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_NEW,
+                              FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (file == INVALID_HANDLE_VALUE) return false;
+    CloseHandle(file);
+    std::vector<BYTE> mine, theirs;
+    const bool haveMine = GetFileOwnerSid(probe, mine);
+    const bool haveTheirs = GetFileOwnerSid(ToExtendedPath(candidate), theirs);
+    DeleteFileW(probe.c_str());
+    if (!haveMine || !haveTheirs) return haveMine == haveTheirs;   // No file security on this volume
+    // Files made by an elevated application can belong to the Administrators group
+    return EqualSid(mine.data(), theirs.data()) ||
+           IsWellKnownSid(theirs.data(), WinBuiltinAdministratorsSid);
+}
+
+// Finds where the target application has put the empty file, by watching every drive.
+// Created, used and destroyed by the export thread.
+class DropWatcher {
+    struct Drive {
+        HANDLE             dir = INVALID_HANDLE_VALUE;
+        OVERLAPPED         ov{};
+        std::wstring       root;
+        std::vector<DWORD> buffer = std::vector<DWORD>(16384);   // 64 KB, the network maximum
+        bool               pending = false;
+    };
+    std::vector<std::unique_ptr<Drive>> m_drives;
+
+    static void Read(Drive& d) {
+        ResetEvent(d.ov.hEvent);
+        d.pending = ReadDirectoryChangesW(d.dir, d.buffer.data(),
+                                          static_cast<DWORD>(d.buffer.size() * sizeof(DWORD)), TRUE,
+                                          FILE_NOTIFY_CHANGE_FILE_NAME, nullptr, &d.ov, nullptr) != FALSE;
+    }
+
+    static std::wstring Match(const Drive& d, const std::wstring& stem) {
+        const BYTE* at = reinterpret_cast<const BYTE*>(d.buffer.data());
+        for (;;) {
+            const auto* info = reinterpret_cast<const FILE_NOTIFY_INFORMATION*>(at);
+            if (info->Action == FILE_ACTION_ADDED || info->Action == FILE_ACTION_RENAMED_NEW_NAME) {
+                const std::wstring full =
+                    d.root + std::wstring(info->FileName, info->FileNameLength / sizeof(wchar_t));
+                WIN32_FILE_ATTRIBUTE_DATA fad{};
+                if (IsDroppedZipName(full, stem) &&
+                    GetFileAttributesExW(ToExtendedPath(full).c_str(), GetFileExInfoStandard, &fad) &&
+                    fad.nFileSizeHigh == 0 && fad.nFileSizeLow == 0) {
+                    if (IsOwnDroppedFile(full)) return full;
+                    Wh_Log(L"ZIP: ignored an empty file owned by someone else: %s", full.c_str());
+                }
+            }
+            if (info->NextEntryOffset == 0) return L"";
+            at += info->NextEntryOffset;
+        }
+    }
+
+public:
+    void Arm() {
+        SetThreadErrorMode(SEM_FAILCRITICALERRORS, nullptr);
+        const DWORD mask = GetLogicalDrives();
+        for (int i = 0; i < 26 && m_drives.size() < MAXIMUM_WAIT_OBJECTS; ++i) {
+            if (!(mask & (1u << i))) continue;
+            auto d = std::make_unique<Drive>();
+            d->root = std::wstring(1, static_cast<wchar_t>(L'A' + i)) + L":\\";
+            const UINT type = GetDriveTypeW(d->root.c_str());
+            if (type != DRIVE_FIXED && type != DRIVE_REMOVABLE && type != DRIVE_REMOTE &&
+                type != DRIVE_RAMDISK) {
+                continue;
+            }
+            d->dir = CreateFileW(d->root.c_str(), FILE_LIST_DIRECTORY,
+                                 FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr,
+                                 OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OVERLAPPED, nullptr);
+            if (d->dir == INVALID_HANDLE_VALUE) continue;
+            d->ov.hEvent = CreateEventW(nullptr, TRUE, FALSE, nullptr);
+            if (d->ov.hEvent) Read(*d);
+            m_drives.push_back(std::move(d));
+        }
+    }
+
+    // Full path of the dropped file; empty after `timeoutMs`, or on cancellation if asked
+    std::wstring Wait(const std::wstring& stem, ULONGLONG timeoutMs, bool stopOnCancel) {
+        const ULONGLONG deadline = GetTickCount64() + timeoutMs;
+        while (!(stopOnCancel && g_zipCancel.load()) && !g_unloading.load() &&
+               GetTickCount64() < deadline) {
+            std::vector<HANDLE> events;
+            std::vector<Drive*> waiting;
+            for (auto& d : m_drives) {
+                if (!d->pending) continue;
+                events.push_back(d->ov.hEvent);
+                waiting.push_back(d.get());
+            }
+            if (events.empty()) break;
+            const DWORD r = WaitForMultipleObjects(static_cast<DWORD>(events.size()), events.data(),
+                                                   FALSE, 200);
+            if (r >= WAIT_OBJECT_0 + events.size()) continue;
+            Drive& d = *waiting[r - WAIT_OBJECT_0];
+            DWORD bytes = 0;
+            const BOOL ok = GetOverlappedResult(d.dir, &d.ov, &bytes, FALSE);
+            d.pending = false;
+            if (!ok) continue;
+            if (bytes > 0) {                     // 0 = too many changes at once, keep watching
+                const std::wstring found = Match(d, stem);
+                if (!found.empty()) return found;
+            }
+            Read(d);
+        }
+        return L"";
+    }
+
+    ~DropWatcher() {
+        for (auto& d : m_drives) {
+            if (d->pending) {
+                DWORD bytes = 0;
+                CancelIo(d->dir);
+                GetOverlappedResult(d->dir, &d->ov, &bytes, TRUE);
+            }
+            CloseHandle(d->dir);
+            if (d->ov.hEvent) CloseHandle(d->ov.hEvent);
+        }
+    }
+};
+
+// The archive replaces the empty file, wherever the target application has put it
+static void RunLocateZipJob(ZipJob& job) {
+    std::wstring found;
+    {
+        DropWatcher watcher;
+        watcher.Arm();
+        SetEvent(job.armed);
+        const std::wstring leaf = ZipBaseName(job.placeholder);
+        const std::wstring stem = leaf.substr(0, leaf.size() - 4);
+        found = watcher.Wait(stem, 60000, true);
+        // Cancelled before the empty file showed up: wait a little longer to remove it
+        if (found.empty() && g_zipCancel.load()) found = watcher.Wait(stem, 5000, false);
+    }
+    if (g_zipCancel.load()) {
+        job.status = ZipStatus::Cancelled;
+    } else {
+        if (!found.empty()) {
+            Wh_Log(L"ZIP: empty file found at %s", found.c_str());
+            DeleteFileW(job.placeholder.c_str());      // Left behind when the target copied it
+            job.finalPath       = found;
+            job.partPath        = found + L".part";
+            job.replaceExisting = true;
+        } else {
+            job.notFound     = true;                   // finalPath is in the export folder
+            job.revealResult = true;
+        }
+        RunZipJob(job);
+        // Applications that only kept the path of the empty file still get the content, through
+        // a second name for the same data: no copy, no disk space (same drive only)
+        if (job.notFound && job.status == ZipStatus::Ok) {
+            DeleteFileW(job.placeholder.c_str());
+            CreateHardLinkW(job.placeholder.c_str(), ToExtendedPath(job.finalPath).c_str(), nullptr);
+        }
+    }
+    // Do not leave an empty archive behind
+    WIN32_FILE_ATTRIBUTE_DATA fad{};
+    if (job.status != ZipStatus::Ok && !found.empty() &&
+        GetFileAttributesExW(ToExtendedPath(found).c_str(), GetFileExInfoStandard, &fad) &&
+        fad.nFileSizeHigh == 0 && fad.nFileSizeLow == 0) {
+        DeleteFileW(ToExtendedPath(found).c_str());
+    }
+}
+
+static DWORD WINAPI ZipThreadProc(LPVOID) {
+    ZipJob& job = *g_zipJob;
+    if (job.locate) {
+        RunLocateZipJob(job);
+    } else if (!job.askSaveAs) {
+        RunZipJob(job);
+    } else if (PickZipDestination(job)) {
+        PostMessageW(g_shelfHwnd, WM_APP_ZIP_STARTED, 0, 0);
+        RunZipJob(job);
+    }
+    RemoveFlatDirectory(job.workDir);
+    PostMessageW(g_shelfHwnd, WM_APP_ZIP_DONE, 0, 0);
+    return 0;
+}
+
+static BOOL CALLBACK CloseZipDialogWindow(HWND hwnd, LPARAM) {
+    if (IsWindowVisible(hwnd)) PostMessageW(hwnd, WM_CLOSE, 0, 0);
+    return TRUE;
+}
+
+static void CloseZipDialog() {
+    if (g_zipThread && g_zipDialogOpen.load()) {
+        EnumThreadWindows(g_zipThreadId, CloseZipDialogWindow, 0);
+    }
+}
+
+// Shown even when Copy/Paste alerts are disabled: the shelf may be hidden by then.
+static void NotifyZipResult(const std::wstring& title, const std::wstring& subtitle, const std::wstring& badge) {
+    SetShelfToast(title);
+    TriggerCopyPasteAlert(L"", title, subtitle, badge, false, false, true);
+}
+
+static std::wstring GetDownloadsDir() {
+    std::wstring result;
+    PWSTR path = nullptr;
+    if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_Downloads, 0, nullptr, &path)) && path) {
+        result = path;
+    }
+    CoTaskMemFree(path);
+    return result;
+}
+
+static bool IsExistingDirectory(const std::wstring& path) {
+    const DWORD attr = GetFileAttributesW(path.c_str());
+    return attr != INVALID_FILE_ATTRIBUTES && (attr & FILE_ATTRIBUTE_DIRECTORY) != 0;
+}
+
+// The configured folder (created if needed), or Downloads when empty or unusable.
+static std::wstring GetExportDir() {
+    std::wstring dir = g_settings.zipFolder;
+    while (!dir.empty() && (dir.back() == L' ' || dir.back() == L'"')) dir.pop_back();
+    while (!dir.empty() && (dir.front() == L' ' || dir.front() == L'"')) dir.erase(dir.begin());
+    if (!dir.empty()) {
+        wchar_t expanded[1024] = {};
+        const DWORD n = ExpandEnvironmentStringsW(dir.c_str(), expanded, ARRAYSIZE(expanded));
+        if (n > 0 && n <= ARRAYSIZE(expanded)) dir = expanded;
+        for (wchar_t& c : dir) if (c == L'/') c = L'\\';
+        if (dir.size() == 2 && dir[1] == L':') dir += L'\\';
+        const bool absolute = (dir.size() >= 3 && dir[1] == L':' && dir[2] == L'\\') ||
+                              dir.compare(0, 2, L"\\\\") == 0;
+        if (absolute) {
+            if (!IsExistingDirectory(dir)) SHCreateDirectoryExW(nullptr, dir.c_str(), nullptr);
+            if (IsExistingDirectory(dir)) return dir;
+        }
+        Wh_Log(L"ZIP: unusable export folder %s, using Downloads", dir.c_str());
+    }
+    return GetDownloadsDir();
+}
+
+static std::wstring ZipLocalizedBase(const wchar_t* viText, const wchar_t* enText) {
+    std::wstring s = PickText(ComputeUseVietnamese(g_settings.lang), viText, enText);
+    if (!s.empty()) CharLowerBuffW(&s[0], static_cast<DWORD>(s.size()));
+    return ZipCleanName(s);
+}
+
+static std::wstring BuildZipDestination(const std::wstring& folder) {
+    SYSTEMTIME st{};
+    GetLocalTime(&st);
+    wchar_t stamp[32] = {};
+    swprintf_s(stamp, L"%04u-%02u-%02u_%02u%02u%02u", st.wYear, st.wMonth, st.wDay,
+               st.wHour, st.wMinute, st.wSecond);
+    std::wstring stem = folder;
+    if (!stem.empty() && stem.back() != L'\\') stem += L'\\';
+    stem += std::wstring(L"Export_") + stamp;
+    auto exists = [](const std::wstring& p) {
+        return GetFileAttributesW(p.c_str()) != INVALID_FILE_ATTRIBUTES;
+    };
+    std::wstring path = stem + L".zip";
+    for (int n = 2; n < 1000 && (exists(path) || exists(path + L".part")); ++n) {
+        path = stem + L" (" + std::to_wstring(n) + L").zip";
+    }
+    return path;
+}
+
+// Snapshot of the shelf for one export into `folder` (UI thread)
+static std::unique_ptr<ZipJob> MakeZipJob(const std::wstring& folder) {
+    auto job = std::make_unique<ZipJob>();
+    job->textBase  = ZipLocalizedBase(L"Văn bản", L"Text");
+    job->imageBase = ZipLocalizedBase(L"Hình ảnh", L"Image");
+    job->linkBase  = ZipLocalizedBase(L"Liên kết URL", L"Web Link");
+    job->folder    = folder;
+    job->finalPath = BuildZipDestination(folder);
+    job->partPath  = job->finalPath + L".part";
+
+    // Staged temporary files are deleted as soon as their item leaves the shelf:
+    // give the export its own hard link (or copy) before returning to the message loop.
+    const std::wstring staging = GetTempStagingDir();
+    if (!staging.empty()) {
+        job->journal = staging + L"\\zip-pending.txt";
+        job->workDir = staging + L"\\zip-job";
+        RemoveFlatDirectory(job->workDir);
+        CreateDirectoryW(job->workDir.c_str(), nullptr);
+    }
+    int linkIndex = 0;
+    for (const auto& it : g_stagedItems) {
+        ZipInput in{ it.kind, it.pathOrText, it.pathOrText, it.isTempFile };
+        if (it.isTempFile && !job->workDir.empty()) {
+            const std::wstring copy = job->workDir + L"\\" + std::to_wstring(linkIndex++);
+            if (CreateHardLinkW(copy.c_str(), it.pathOrText.c_str(), nullptr) ||
+                CopyFileW(it.pathOrText.c_str(), copy.c_str(), TRUE)) {
+                in.readPath = copy;
+            }
+        }
+        job->inputs.push_back(std::move(in));
+    }
+    return job;
+}
+
+static bool LaunchZipThread(std::unique_ptr<ZipJob> job) {
+    g_zipCancel.store(false);
+    g_zipTotalBytes = 0;
+    g_zipDoneBytes = 0;
+    g_zipJob = std::move(job);
+    g_zipThread = CreateThread(nullptr, 0, ZipThreadProc, nullptr, 0, &g_zipThreadId);
+    if (g_zipThread) return true;
+    RemoveFlatDirectory(g_zipJob->workDir);
+    g_zipJob.reset();
+    return false;
+}
+
+// dropFolder: folder the archive button was dropped on; empty for a plain click.
+static void StartZipExport(const std::wstring& dropFolder = std::wstring()) {
+    if (g_zipThread || g_stagedItems.empty()) return;
+    const bool vi = ComputeUseVietnamese(g_settings.lang);
+    const wchar_t* failed = PickText(vi, L"Không xuất được ZIP", L"ZIP export failed");
+
+    const std::wstring folder = dropFolder.empty() ? GetExportDir() : dropFolder;
+    if (folder.empty()) {
+        NotifyZipResult(failed, L"", L"");
+        return;
+    }
+
+    auto job = MakeZipJob(folder);
+    job->askSaveAs    = dropFolder.empty() && g_settings.zipSaveAs;
+    job->revealResult = dropFolder.empty();
+
+    const bool askSaveAs = job->askSaveAs;
+    if (!LaunchZipThread(std::move(job))) {
+        NotifyZipResult(failed, L"", L"");
+        return;
+    }
+    if (!askSaveAs) SetShelfToast(PickText(vi, L"Đang tạo ZIP…", L"Creating ZIP…"));
+}
+
+static void CancelZipExport() {
+    if (!g_zipThread) return;
+    g_zipCancel.store(true);
+    CloseZipDialog();
+}
+
+static void NotifyZipOutcome(const ZipJob& job) {
+    const bool vi = ComputeUseVietnamese(g_settings.lang);
+    Wh_Log(L"ZIP export finished: status=%d files=%u skipped=%u",
+           static_cast<int>(job.status), job.fileCount, job.skipped);
+
+    if (job.status == ZipStatus::Ok) {
+        std::wstring title = job.notFound
+            ? PickText(vi, L"Không tìm thấy đích: ZIP đã lưu vào thư mục xuất",
+                       L"Destination not found: ZIP saved in the export folder")
+            : PickText(vi, L"Đã tạo ZIP", L"ZIP created");
+        if (job.skipped > 0) {
+            title += L" · " + std::to_wstring(job.skipped) + PickText(vi, L" mục bị bỏ qua", L" skipped");
+        }
+        const std::wstring badge = std::to_wstring(job.fileCount) +
+            PickText(vi, L" tệp", job.fileCount == 1 ? L" file" : L" files");
+        NotifyZipResult(title, ZipBaseName(job.finalPath), badge);
+        if (job.revealResult) {
+            RevealInExplorer(job.finalPath);
+        }
+    } else if (job.status == ZipStatus::Cancelled) {
+        NotifyZipResult(PickText(vi, L"Đã hủy xuất ZIP", L"ZIP export cancelled"), L"", L"");
+    } else {
+        NotifyZipResult(PickText(vi, L"Không xuất được ZIP", L"ZIP export failed"), L"", L"");
+    }
+}
+
+static void FinishZipExport() {
+    if (!g_zipThread) return;
+    WaitForSingleObject(g_zipThread, INFINITE);
+    CloseHandle(g_zipThread);
+    g_zipThread = nullptr;
+    const std::unique_ptr<ZipJob> job = std::move(g_zipJob);
+    if (job->armed) CloseHandle(job->armed);
+    NotifyZipOutcome(*job);
+}
+
+// Called before the UI thread exits: the mod must not unload under a running export.
+static void StopZipExport() {
+    if (!g_zipThread) return;
+    g_zipCancel.store(true);
+    CloseZipDialog();
+    for (;;) {
+        const DWORD wait = MsgWaitForMultipleObjects(1, &g_zipThread, FALSE, 1000, QS_SENDMESSAGE);
+        if (wait == WAIT_OBJECT_0 || wait == WAIT_FAILED) break;
+        if (wait == WAIT_TIMEOUT) {
+            CloseZipDialog();
+            CancelSynchronousIo(g_zipThread);   // e.g. a stalled cloud or network read
+        } else {
+            MSG msg;
+            PeekMessageW(&msg, nullptr, 0, 0, PM_NOREMOVE);
+        }
+    }
+    CloseHandle(g_zipThread);
+    g_zipThread = nullptr;
+    if (g_zipJob && g_zipJob->armed) CloseHandle(g_zipJob->armed);
+    g_zipJob.reset();
+}
+
+static bool IsOwnWindowAt(POINT pt) {
+    DWORD pid = 0;
+    if (HWND hit = WindowFromPoint(pt)) GetWindowThreadProcessId(hit, &pid);
+    return pid == GetCurrentProcessId();
+}
+
+// Explorer folder under a screen point: 1 = desktop, 2 = File Explorer window, 0 = neither
+static int ZipDropTargetKind(POINT pt, HWND* rootOut) {
+    HWND hit = WindowFromPoint(pt);
+    HWND root = hit ? GetAncestor(hit, GA_ROOT) : nullptr;
+    if (rootOut) *rootOut = root;
+    if (!root) return 0;
+    wchar_t cls[64] = {};
+    GetClassNameW(root, cls, ARRAYSIZE(cls));
+    if (wcscmp(cls, L"CabinetWClass") == 0 || wcscmp(cls, L"ExploreWClass") == 0) return 2;
+    if ((wcscmp(cls, L"Progman") == 0 || wcscmp(cls, L"WorkerW") == 0) &&
+        FindWindowExW(root, nullptr, L"SHELLDLL_DefView", nullptr)) {
+        return 1;
+    }
+    return 0;
+}
+
+static std::wstring ShellBrowserFolder(IShellBrowser* browser) {
+    std::wstring result;
+    IShellView* view = nullptr;
+    if (FAILED(browser->QueryActiveShellView(&view)) || !view) return result;
+    IFolderView* folderView = nullptr;
+    if (SUCCEEDED(view->QueryInterface(IID_PPV_ARGS(&folderView))) && folderView) {
+        IPersistFolder2* persist = nullptr;
+        if (SUCCEEDED(folderView->GetFolder(IID_PPV_ARGS(&persist))) && persist) {
+            PIDLIST_ABSOLUTE pidl = nullptr;
+            if (SUCCEEDED(persist->GetCurFolder(&pidl)) && pidl) {
+                PWSTR path = nullptr;
+                if (SUCCEEDED(SHGetNameFromIDList(pidl, SIGDN_FILESYSPATH, &path)) && path) result = path;
+                CoTaskMemFree(path);
+                CoTaskMemFree(pidl);
+            }
+            persist->Release();
+        }
+        folderView->Release();
+    }
+    view->Release();
+    return result;
+}
+
+// Folder shown by the Explorer window `root` (by its active tab on Windows 11)
+static std::wstring ExplorerWindowFolder(HWND root) {
+    // SID_STopLevelBrowser
+    static const GUID kSidTopLevelBrowser =
+        { 0x4C96BE40, 0x915C, 0x11CF, { 0x99, 0xD3, 0x00, 0xAA, 0x00, 0x4A, 0xE8, 0x37 } };
+
+    std::wstring result;
+    IShellWindows* windows = nullptr;
+    if (FAILED(CoCreateInstance(CLSID_ShellWindows, nullptr, CLSCTX_ALL, IID_PPV_ARGS(&windows))) || !windows) {
+        return result;
+    }
+    const HWND activeTab = FindWindowExW(root, nullptr, L"ShellTabWindowClass", nullptr);
+    LONG count = 0;
+    windows->get_Count(&count);
+    for (LONG i = 0; i < count && result.empty(); ++i) {
+        VARIANT index;
+        VariantInit(&index);
+        index.vt = VT_I4;
+        index.lVal = i;
+        IDispatch* dispatch = nullptr;
+        if (windows->Item(index, &dispatch) != S_OK || !dispatch) continue;
+        IServiceProvider* provider = nullptr;
+        if (SUCCEEDED(dispatch->QueryInterface(IID_PPV_ARGS(&provider))) && provider) {
+            IShellBrowser* browser = nullptr;
+            if (SUCCEEDED(provider->QueryService(kSidTopLevelBrowser, IID_PPV_ARGS(&browser))) && browser) {
+                HWND tab = nullptr;
+                if (SUCCEEDED(browser->GetWindow(&tab)) && tab && GetAncestor(tab, GA_ROOT) == root &&
+                    (!activeTab || tab == activeTab || IsChild(activeTab, tab))) {
+                    result = ShellBrowserFolder(browser);
+                }
+                browser->Release();
+            }
+            provider->Release();
+        }
+        dispatch->Release();
+    }
+    windows->Release();
+    return result;
+}
+
+// The archive button has been released on Explorer or on the desktop
+static void DropZipExport(POINT pt) {
+    HWND root = nullptr;
+    std::wstring folder;
+    const int kind = ZipDropTargetKind(pt, &root);
+    if (kind == 1) {
+        PWSTR path = nullptr;
+        if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_Desktop, 0, nullptr, &path)) && path) folder = path;
+        CoTaskMemFree(path);
+    } else if (kind == 2) {
+        folder = ExplorerWindowFolder(root);
+    }
+
+    // Rejects virtual places (This PC, Libraries, inside a ZIP file...)
+    if (folder.empty() || !IsExistingDirectory(folder)) {
+        const bool vi = ComputeUseVietnamese(g_settings.lang);
+        NotifyZipResult(PickText(vi, L"Thả vào một thư mục", L"Release over a folder"), L"", L"");
+        return;
+    }
+    StartZipExport(folder);
 }
 
 static void AttachNativeDragImage(IDataObject* pDataObj, const std::shared_ptr<DecodedBgraImage>& img, UINT dpi) {
@@ -3312,6 +4674,211 @@ static void AttachNativeDragImage(IDataObject* pDataObj, const std::shared_ptr<D
         }
     }
     pHelper->Release();
+}
+
+// Archive offered to applications other than Explorer. CF_HDROP needs an existing file, so an
+// empty placeholder is created when the drag starts, and replaced by the archive before the drop.
+struct ZipDragBuild {
+    std::wstring            path;
+    std::unique_ptr<ZipJob> job;
+    HANDLE                  thread = nullptr;
+
+    static DWORD WINAPI ThreadProc(LPVOID param) {
+        ZipJob& job = *static_cast<ZipDragBuild*>(param)->job;
+        RunZipJob(job);
+        RemoveFlatDirectory(job.workDir);
+        return 0;
+    }
+
+    bool CreatePlaceholder() {
+        const std::wstring staging = GetTempStagingDir();
+        if (staging.empty()) return false;
+        const std::wstring folder = staging + L"\\zip-drag";
+        RemoveFlatDirectory(folder);        // Archive of the previous drag
+        CreateDirectoryW(folder.c_str(), nullptr);
+        path = BuildZipDestination(folder);
+        HANDLE file = CreateFileW(path.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_NEW,
+                                  FILE_ATTRIBUTE_NORMAL, nullptr);
+        if (file == INVALID_HANDLE_VALUE) return false;
+        CloseHandle(file);
+        return true;
+    }
+
+    void Start() {
+        if (job) return;
+        const size_t slash = path.find_last_of(L'\\');
+        job = MakeZipJob(path.substr(0, slash));
+        job->finalPath       = path;
+        job->partPath        = path + L".part";
+        job->replaceExisting = true;
+        job->revealResult    = false;
+        g_zipCancel.store(false);
+        thread = CreateThread(nullptr, 0, ThreadProc, this, 0, nullptr);
+    }
+
+    void Join() {
+        if (!thread) return;
+        for (;;) {
+            const DWORD wait = MsgWaitForMultipleObjects(1, &thread, FALSE, 100, QS_SENDMESSAGE);
+            if (wait == WAIT_OBJECT_0 || wait == WAIT_FAILED) break;
+            if (GetAsyncKeyState(VK_ESCAPE) & 0x8000) g_zipCancel.store(true);
+            if (wait != WAIT_TIMEOUT) {
+                MSG msg;
+                PeekMessageW(&msg, nullptr, 0, 0, PM_NOREMOVE);
+            }
+        }
+        CloseHandle(thread);
+        thread = nullptr;
+    }
+
+    // True if the complete archive replaced the empty file within `ms`; otherwise gives it up
+    bool FinishWithin(DWORD ms) {
+        Start();
+        if (!thread) return false;
+        if (WaitForSingleObject(thread, ms) == WAIT_TIMEOUT) g_zipCancel.store(true);
+        Join();
+        return job->status == ZipStatus::Ok;
+    }
+
+    void Discard() {
+        g_zipCancel.store(true);
+        Join();
+        DeleteFileW((path + L".part").c_str());
+        DeleteFileW(path.c_str());
+    }
+};
+
+// Background job for a large archive: watches for the empty file about to be dropped
+static bool StartLocateZip(const std::wstring& placeholder) {
+    const std::wstring folder = GetExportDir();       // Used if the empty file cannot be found
+    if (folder.empty()) return false;
+    HANDLE armed = CreateEventW(nullptr, TRUE, FALSE, nullptr);
+    if (!armed) return false;
+    auto job = MakeZipJob(folder);
+    job->locate       = true;
+    job->placeholder  = placeholder;
+    job->armed        = armed;
+    job->revealResult = false;
+    const bool ok = LaunchZipThread(std::move(job));
+    if (ok) WaitForSingleObject(armed, 3000);
+    // The thread has signalled the event, or keeps it for itself until the job is collected
+    if (!ok) CloseHandle(armed);
+    return ok;
+}
+
+// Explorer and the desktop: the drag is cancelled and the archive is created in the folder itself.
+// Any other target accepting files receives a normal drop.
+class ZipDropSource final : public IDropSource {
+    LONG  m_ref = 1;
+    DWORD m_effect = DROPEFFECT_NONE;
+public:
+    ZipDragBuild* build = nullptr;
+    POINT releasePt{};
+    bool  direct  = false;   // Released on Explorer or on the desktop
+    bool  refused = false;   // Released on something that does not take files
+    bool  waited  = false;   // Released on a target that takes files
+    bool  deferred = false;  // An empty file was dropped; the background job fills it
+
+    HRESULT STDMETHODCALLTYPE QueryInterface(REFIID riid, void** ppv) override {
+        if (!ppv) return E_POINTER;
+        if (riid == IID_IUnknown || riid == IID_IDropSource) {
+            *ppv = static_cast<IDropSource*>(this);
+            AddRef();
+            return S_OK;
+        }
+        *ppv = nullptr;
+        return E_NOINTERFACE;
+    }
+    ULONG STDMETHODCALLTYPE AddRef() override { return static_cast<ULONG>(InterlockedIncrement(&m_ref)); }
+    ULONG STDMETHODCALLTYPE Release() override {
+        ULONG r = static_cast<ULONG>(InterlockedDecrement(&m_ref));
+        if (r == 0) delete this;
+        return r;
+    }
+    HRESULT STDMETHODCALLTYPE QueryContinueDrag(BOOL fEscapePressed, DWORD grfKeyState) override {
+        if (fEscapePressed || (grfKeyState & MK_RBUTTON)) return DRAGDROP_S_CANCEL;
+        if (grfKeyState & MK_LBUTTON) return S_OK;
+        GetCursorPos(&releasePt);
+        if (IsOwnWindowAt(releasePt)) return DRAGDROP_S_CANCEL;   // Back on the shelf
+        if (ZipDropTargetKind(releasePt, nullptr)) {
+            direct = true;
+            return DRAGDROP_S_CANCEL;
+        }
+        if (m_effect == DROPEFFECT_NONE) {
+            refused = true;
+            return DRAGDROP_S_CANCEL;
+        }
+        waited = true;
+        // Small shelf: the complete archive is dropped
+        if (build->FinishWithin(700)) return DRAGDROP_S_DROP;
+        if (!build->job || build->job->status != ZipStatus::Cancelled) return DRAGDROP_S_CANCEL;
+        // Large shelf: drop the empty file now and fill it where it lands
+        if (!StartLocateZip(build->path)) return DRAGDROP_S_CANCEL;
+        deferred = true;
+        return DRAGDROP_S_DROP;
+    }
+    HRESULT STDMETHODCALLTYPE GiveFeedback(DWORD effect) override {
+        m_effect = effect;
+        if (effect != DROPEFFECT_NONE) {
+            // Start early: the archive is often ready before the button is released
+            POINT pt{};
+            GetCursorPos(&pt);
+            if (!IsOwnWindowAt(pt) && !ZipDropTargetKind(pt, nullptr)) build->Start();
+        }
+        return DRAGDROP_S_USEDEFAULTCURSORS;
+    }
+};
+
+static void ExecuteZipDrag() {
+    if (g_draggingOut || g_zipThread || g_stagedItems.empty()) return;
+    const bool vi = ComputeUseVietnamese(g_settings.lang);
+    ZipDragBuild build;
+    if (!build.CreatePlaceholder()) {
+        NotifyZipResult(PickText(vi, L"Không xuất được ZIP", L"ZIP export failed"), L"", L"");
+        return;
+    }
+
+    g_draggingOut = true;
+    g_zipDragging = true;
+    SetShelfToast(PickText(vi, L"Thả vào một thư mục", L"Release over a folder"));
+
+    auto* data   = new ShelfDataObject({ build.path }, L"", L"", false);
+    auto* source = new ZipDropSource();
+    source->build = &build;
+    AttachNativeDragImage(data, nullptr, g_shelfDpi);
+
+    DWORD effect = DROPEFFECT_NONE;
+    const HRESULT hr = DoDragDrop(data, source, DROPEFFECT_COPY | DROPEFFECT_MOVE | DROPEFFECT_LINK, &effect);
+    const bool  direct    = source->direct;
+    const bool  refused   = source->refused;
+    const bool  waited    = source->waited;
+    const bool  deferred  = source->deferred;
+    const POINT releasePt = source->releasePt;
+    source->Release();
+    data->Release();
+    g_draggingOut = false;
+    g_zipDragging = false;
+
+    if (deferred) {
+        // The background job reports the result; the empty file must stay until it is copied
+        if (hr == DRAGDROP_S_DROP) SetShelfToast(PickText(vi, L"Đang tạo ZIP…", L"Creating ZIP…"));
+        else CancelZipExport();
+        return;
+    }
+    if (hr == DRAGDROP_S_DROP) {
+        // The target may still be copying: the file stays until the next drag or restart
+        build.Join();
+        if (build.job) NotifyZipOutcome(*build.job);
+        return;
+    }
+    build.Discard();
+    if (direct) {
+        DropZipExport(releasePt);
+    } else if (refused) {
+        NotifyZipResult(PickText(vi, L"Thả vào một thư mục", L"Release over a folder"), L"", L"");
+    } else if (waited && build.job) {
+        NotifyZipOutcome(*build.job);
+    }
 }
 
 static void ExecuteDragOut(std::vector<StagedItem>& sourceList, int singleItemIndex, bool isFromShelfTab) {
@@ -3371,6 +4938,10 @@ static void ExecuteDragOut(std::vector<StagedItem>& sourceList, int singleItemIn
     }
 }
 
+// Set when a dropped file could not be read completely (it is then left out, never truncated)
+static bool g_dropIncomplete = false;
+static constexpr uint64_t kMaxVirtualFileBytes = 2ULL * 1024 * 1024 * 1024;
+
 static bool ExtractVirtualFilesFromDataObject(IDataObject* pDataObj) {
     if (!pDataObj || !g_cfFileDescriptorW || !g_cfFileContents) return false;
     FORMATETC feDesc = { static_cast<CLIPFORMAT>(g_cfFileDescriptorW), nullptr, DVASPECT_CONTENT, -1, TYMED_HGLOBAL };
@@ -3396,25 +4967,40 @@ static bool ExtractVirtualFilesFromDataObject(IDataObject* pDataObj) {
                 HANDLE hOut = CreateFileW(outPath.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
                 if (hOut != INVALID_HANDLE_VALUE) {
                     if (medContent.tymed == TYMED_ISTREAM && medContent.pstm) {
-                        BYTE buf[16384];
-                        ULONG cbRead = 0;
+                        std::vector<BYTE> buf(256 * 1024);
                         uint64_t totalWritten = 0;
-                        while (totalWritten < 32ULL * 1024 * 1024 &&
-                               SUCCEEDED(medContent.pstm->Read(buf, sizeof(buf), &cbRead)) && cbRead > 0) {
+                        const uint64_t declared = (fgd->fgd[i].dwFlags & FD_FILESIZE)
+                            ? (static_cast<uint64_t>(fgd->fgd[i].nFileSizeHigh) << 32) | fgd->fgd[i].nFileSizeLow
+                            : 0;
+                        bool complete = false;
+                        for (;;) {
+                            ULONG cbRead = 0;
+                            const HRESULT hrRead =
+                                medContent.pstm->Read(buf.data(), static_cast<ULONG>(buf.size()), &cbRead);
+                            if (FAILED(hrRead) || cbRead == 0) {
+                                // Some sources report the end of the stream as an error
+                                complete = SUCCEEDED(hrRead) || (declared != 0 && totalWritten >= declared);
+                                break;
+                            }
                             DWORD cbW = 0;
-                            if (!WriteFile(hOut, buf, cbRead, &cbW, nullptr) || cbW != cbRead) break;
+                            if (totalWritten + cbRead > kMaxVirtualFileBytes ||
+                                !WriteFile(hOut, buf.data(), cbRead, &cbW, nullptr) || cbW != cbRead) {
+                                break;
+                            }
                             totalWritten += cbW;
                         }
-                        wrote = (totalWritten > 0);
+                        wrote = complete && totalWritten > 0;
+                        if (!complete) g_dropIncomplete = true;
                     } else if (medContent.tymed == TYMED_HGLOBAL && medContent.hGlobal) {
                         SIZE_T sz = GlobalSize(medContent.hGlobal);
-                        if (sz > 0 && sz <= 32 * 1024 * 1024) {
+                        if (sz > 0 && static_cast<uint64_t>(sz) <= kMaxVirtualFileBytes) {
                             if (const BYTE* ptr = static_cast<const BYTE*>(GlobalLock(medContent.hGlobal))) {
                                 DWORD cbW = 0;
                                 wrote = (WriteFile(hOut, ptr, static_cast<DWORD>(sz), &cbW, nullptr) != FALSE && cbW == static_cast<DWORD>(sz));
                                 GlobalUnlock(medContent.hGlobal);
                             }
                         }
+                        if (!wrote && sz > 0) g_dropIncomplete = true;
                     }
                     CloseHandle(hOut);
                 }
@@ -3432,6 +5018,59 @@ static bool ExtractVirtualFilesFromDataObject(IDataObject* pDataObj) {
     }
     ReleaseStgMedium(&medDesc);
     return addedAny;
+}
+
+// Some sources (Firefox, archivers, mail apps) hand over a CF_HDROP path inside %TEMP%
+// and delete that file once the drag is over: the shelf must keep its own copy.
+static std::wstring ToLongPath(const std::wstring& path) {
+    wchar_t buf[1024] = {};
+    DWORD n = GetLongPathNameW(path.c_str(), buf, ARRAYSIZE(buf));
+    return (n > 0 && n < ARRAYSIZE(buf)) ? std::wstring(buf, n) : path;
+}
+
+static bool IsUnderTempDir(const std::wstring& path) {
+    wchar_t temp[MAX_PATH + 2] = {};
+    DWORD n = GetTempPathW(ARRAYSIZE(temp), temp);
+    if (n == 0 || n >= ARRAYSIZE(temp)) return false;
+    std::wstring root = ToLongPath(temp);
+    if (root.empty()) return false;
+    if (root.back() != L'\\') root += L'\\';
+    const std::wstring full = ToLongPath(path);
+    return full.size() > root.size() && _wcsnicmp(full.c_str(), root.c_str(), root.size()) == 0;
+}
+
+// Returns false when there is nothing usable to copy, so that the caller can fall
+// back to the other formats of the data object (virtual file, PNG, DIB).
+static bool AddTempFileCopy(const std::wstring& source, UINT index) {
+    WIN32_FILE_ATTRIBUTE_DATA fad{};
+    if (!GetFileAttributesExW(source.c_str(), GetFileExInfoStandard, &fad) ||
+        (fad.nFileSizeHigh == 0 && fad.nFileSizeLow == 0)) {
+        Wh_Log(L"Drop: temporary file missing or empty: %s", source.c_str());
+        return false;
+    }
+    const std::wstring dir = GetTempStagingDir();
+    if (dir.empty()) return false;
+    const std::wstring name = ZipBaseName(source);
+    const std::wstring target = dir + L"\\" + std::to_wstring(GetTickCount64()) + L"_" +
+                                std::to_wstring(index) + L"_" + name;
+
+    // Copy small files; link the others so that the drop does not freeze the shelf. A link is
+    // instant and survives the deletion of the source; copy if the drives differ.
+    const bool big = fad.nFileSizeHigh != 0 || fad.nFileSizeLow > 8u * 1024 * 1024;
+    const bool ok = (big && CreateHardLinkW(target.c_str(), source.c_str(), nullptr)) ||
+                    CopyFileW(source.c_str(), target.c_str(), TRUE);
+    if (!ok) {
+        Wh_Log(L"Drop: cannot copy %s (error %lu)", source.c_str(), GetLastError());
+        return false;
+    }
+
+    StagedItem item;
+    if (!BuildFileStagedItem(target, true, false, item)) {
+        DeleteFileW(target.c_str());
+        return false;
+    }
+    item.displayName = name;
+    return AddItemToVector(g_stagedItems, std::move(item), g_settings.maxStagedItems, false);
 }
 
 class ShelfDropTarget final : public IDropTarget {
@@ -3519,6 +5158,7 @@ public:
         }
 
         bool addedAny = false;
+        g_dropIncomplete = false;
         {
             FORMATETC feDrop = { CF_HDROP, nullptr, DVASPECT_CONTENT, -1, TYMED_HGLOBAL };
             STGMEDIUM med{};
@@ -3530,9 +5170,13 @@ public:
                     if (need > 0 && need < 4096) {
                         std::wstring fp(need, L'\0');
                         if (DragQueryFileW(hDrop, i, fp.data(), need + 1) > 0) {
-                            if (AddFileToList(g_stagedItems, fp, false, false, g_settings.maxStagedItems, false)) {
-                                addedAny = true;
-                            }
+                            const DWORD attr = GetFileAttributesW(fp.c_str());
+                            const bool isDir = attr != INVALID_FILE_ATTRIBUTES &&
+                                               (attr & FILE_ATTRIBUTE_DIRECTORY) != 0;
+                            const bool added = (!isDir && IsUnderTempDir(fp))
+                                ? AddTempFileCopy(fp, i)
+                                : AddFileToList(g_stagedItems, fp, false, false, g_settings.maxStagedItems, false);
+                            if (added) addedAny = true;
                         }
                     }
                 }
@@ -3542,7 +5186,7 @@ public:
         if (!addedAny && g_settings.acceptImageDrops) {
             addedAny = ExtractVirtualFilesFromDataObject(pDataObj);
         }
-        if (!addedAny && g_settings.acceptImageDrops) {
+        if (!addedAny && !g_dropIncomplete && g_settings.acceptImageDrops) {
             if (g_cfPng) {
                 FORMATETC fePng = { static_cast<CLIPFORMAT>(g_cfPng), nullptr, DVASPECT_CONTENT, -1, TYMED_HGLOBAL };
                 STGMEDIUM med{};
@@ -3571,7 +5215,7 @@ public:
                 }
             }
         }
-        if (!addedAny && g_settings.acceptTextDrops) {
+        if (!addedAny && !g_dropIncomplete && g_settings.acceptTextDrops) {
             if (g_cfInetUrlW) {
                 FORMATETC feUrl = { static_cast<CLIPFORMAT>(g_cfInetUrlW), nullptr, DVASPECT_CONTENT, -1, TYMED_HGLOBAL };
                 STGMEDIUM med{};
@@ -3622,6 +5266,11 @@ public:
             g_shelfVisible = true;
             g_openedByHotkey = false;
             RenderShelfFrame(true);
+        }
+        if (g_dropIncomplete) {
+            const bool vi = ComputeUseVietnamese(g_settings.lang);
+            NotifyZipResult(PickText(vi, L"Tệp quá lớn hoặc không đọc được: chưa thêm",
+                                     L"File too large or unreadable: not added"), L"", L"");
         }
         return S_OK;
     }
@@ -3849,6 +5498,52 @@ static void RenderTaskbarPill(bool rebuildGlass) {
     }
 }
 
+// Tooltip of the archive button, drawn inside the shelf, above the button
+static void DrawZipTooltip(const D2D1_RECT_F& card, bool vi, float dpi) {
+    if (g_hoverHeaderBtn != 11 || g_zipDragging || g_rcFooterZip.right <= g_rcFooterZip.left ||
+        !g_fonts.pSub) {
+        return;
+    }
+    std::wstring text;
+    if (IsZipExportRunning()) {
+        text = PickText(vi, L"Đang tạo ZIP…", L"Creating ZIP…");
+        const int percent = ZipProgressPercent();
+        if (percent >= 0) text += L" " + std::to_wstring(percent) + L" %";
+    } else {
+        text = PickText(vi, L"Bấm để xuất ZIP, hoặc kéo vào một thư mục",
+                        L"Click to export as ZIP, or drag onto a folder");
+    }
+
+    const float margin = DpiScaleF(8.0f, dpi);
+    const float padX = DpiScaleF(9.0f, dpi);
+    const float padY = DpiScaleF(6.0f, dpi);
+    const float maxW = (card.right - card.left) - 2.0f * (margin + padX);
+    IDWriteTextLayout* layout = nullptr;
+    if (FAILED(g_pDWrite->CreateTextLayout(text.c_str(), static_cast<UINT32>(text.size()), g_fonts.pSub,
+                                           maxW, DpiScaleF(80.0f, dpi), &layout)) || !layout) {
+        return;
+    }
+    layout->SetWordWrapping(DWRITE_WORD_WRAPPING_WRAP);
+    layout->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+    layout->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+    DWRITE_TEXT_METRICS tm{};
+    if (SUCCEEDED(layout->GetMetrics(&tm))) {
+        const float right = card.right - margin;
+        const float bottom = g_rcFooterZip.top - DpiScaleF(6.0f, dpi);
+        const D2D1_RECT_F box = D2D1::RectF(right - tm.width - 2.0f * padX,
+                                            bottom - tm.height - 2.0f * padY, right, bottom);
+        const float radius = DpiScaleF(6.0f, dpi);
+        g_pBrush->SetColor(D2D1::ColorF(0.10f, 0.11f, 0.13f, 0.97f));
+        g_pDCRT->FillRoundedRectangle(D2D1::RoundedRect(box, radius, radius), g_pBrush);
+        g_pBrush->SetColor(D2D1::ColorF(1.0f, 1.0f, 1.0f, 0.22f));
+        g_pDCRT->DrawRoundedRectangle(D2D1::RoundedRect(box, radius, radius), g_pBrush, DpiScaleF(1.0f, dpi));
+        g_pBrush->SetColor(D2D1::ColorF(1.0f, 1.0f, 1.0f, 0.98f));
+        g_pDCRT->DrawTextLayout(D2D1::Point2F(box.left + padX - tm.left, box.top + padY - tm.top),
+                                layout, g_pBrush);
+    }
+    layout->Release();
+}
+
 static void RenderShelfFrame(bool rebuildGlass) {
     if (!g_shelfHwnd || !IsWindow(g_shelfHwnd)) return;
 
@@ -3902,7 +5597,7 @@ static void RenderShelfFrame(bool rebuildGlass) {
         ? 0.0f : ((ch - drawH) * 0.5f);
 
     g_rcBtnClose = g_rcBtnMin = g_rcBtnPin = g_rcBtnPaste = g_rcBtnCopy = g_rcBtnReveal = g_rcBtnClearHist = {};
-    g_rcTabShelf = g_rcTabClip = g_rcHeaderDrag = g_rcFooterDragAll = {};
+    g_rcTabShelf = g_rcTabClip = g_rcHeaderDrag = g_rcFooterDragAll = g_rcFooterZip = {};
     g_rcFilterChips = {};
     g_rowHits.clear();
 
@@ -4331,7 +6026,16 @@ static void RenderShelfFrame(bool rebuildGlass) {
                 float footerH = DpiScaleF(30.0f, dpi);
                 D2D1_RECT_F rFoot = D2D1::RectF(rCard.left + padX, rCard.bottom - DpiScaleF(8.0f, dpi) - footerH,
                                                 rCard.right - padX, rCard.bottom - DpiScaleF(8.0f, dpi));
+                // Drop Shelf tab: the footer is split between "drag all" and "ZIP"
+                D2D1_RECT_F rZip{};
+                if (!isClipTab && g_settings.zipEnabled) {
+                    rZip = D2D1::RectF(rFoot.right - DpiScaleF(42.0f, dpi), rFoot.top, rFoot.right, rFoot.bottom);
+                    rFoot.right = rZip.left - DpiScaleF(6.0f, dpi);
+                }
                 g_rcFooterDragAll = rFoot;
+                g_rcFooterZip = rZip;
+                // Drag-all and ZIP both take the whole shelf, whatever the active filter
+                const int shelfCount = static_cast<int>(curList.size());
 
                 bool hovDragAll = (g_hoverHeaderBtn == 6);
                 float footRad = isWinTheme ? DpiScaleF(6.0f, dpi) : (footerH * 0.5f);
@@ -4343,19 +6047,49 @@ static void RenderShelfFrame(bool rebuildGlass) {
                     footLabel = PickText(vi, L"Bấm để dán nhanh • Kéo để thả", L"Click to paste • Drag to drop");
                 } else if (g_hoverDropActive) {
                     footLabel = PickText(vi, L"+ Thả thêm vào kệ", L"+ Drop to add more");
-                } else if (totalItems == 1) {
+                } else if (shelfCount == 1) {
                     footLabel = PickText(vi, L"Kéo mục này ra ứng dụng đích", L"Drag item to target app");
                 } else {
                     footLabel = std::wstring(PickText(vi, L"Kéo tất cả (", L"Drag all (")) +
-                                std::to_wstring(totalItems) + PickText(vi, L" mục) ra ngoài", L" items) out");
+                                std::to_wstring(shelfCount) + PickText(vi, L" mục) ra ngoài", L" items) out");
                 }
                 g_pBrush->SetColor(D2D1::ColorF(1.0f, 1.0f, 1.0f, 0.98f));
                 if (g_fonts.pDropPrompt) {
                     g_pDCRT->DrawText(footLabel.c_str(), static_cast<UINT32>(footLabel.size()),
                                       g_fonts.pDropPrompt, rFoot, g_pBrush, D2D1_DRAW_TEXT_OPTIONS_CLIP);
                 }
+
+                if (!isClipTab && g_settings.zipEnabled) {
+                    const bool busy = IsZipExportRunning();
+                    const float alpha = (g_hoverHeaderBtn == 11) ? 0.94f : 0.80f;
+                    g_pBrush->SetColor(busy ? D2D1::ColorF(0.86f, 0.27f, 0.25f, alpha)
+                                            : D2D1::ColorF(colAccent.r, colAccent.g, colAccent.b, alpha));
+                    g_pDCRT->FillRoundedRectangle(D2D1::RoundedRect(rZip, footRad, footRad), g_pBrush);
+                    g_pBrush->SetColor(D2D1::ColorF(1.0f, 1.0f, 1.0f, 0.98f));
+                    if (busy) {
+                        if (g_fonts.pSmallIcon) g_pDCRT->DrawText(L"", 1, g_fonts.pSmallIcon, rZip, g_pBrush);
+                    } else {
+                        // Archive box, drawn so that it does not depend on the icon font
+                        const float cx = (rZip.left + rZip.right) * 0.5f;
+                        const float cy = (rZip.top + rZip.bottom) * 0.5f;
+                        const float u = DpiScaleF(1.0f, dpi);
+                        const float w = 1.5f * u;
+                        auto line = [&](float x1, float y1, float x2, float y2) {
+                            g_pDCRT->DrawLine(D2D1::Point2F(cx + x1 * u, cy + y1 * u),
+                                              D2D1::Point2F(cx + x2 * u, cy + y2 * u), g_pBrush, w);
+                        };
+                        g_pDCRT->DrawRoundedRectangle(D2D1::RoundedRect(
+                            D2D1::RectF(cx - 8.0f * u, cy - 7.0f * u, cx + 8.0f * u, cy - 2.5f * u), u, u), g_pBrush, w);
+                        line(-6.5f, -2.5f, -6.5f, 7.0f);
+                        line(-6.5f, 7.0f, 6.5f, 7.0f);
+                        line(6.5f, 7.0f, 6.5f, -2.5f);
+                        line(-2.5f, 1.5f, 2.5f, 1.5f);
+                    }
+                }
             }
         }
+
+        DrawZipTooltip(rCard, vi, dpi);
 
         HRESULT hr = g_pDCRT->EndDraw();
         if (hr == D2DERR_RECREATE_TARGET) {
@@ -4626,8 +6360,8 @@ static void RenderCopyPasteAlert(bool rebuildGlass) {
 
 static void TriggerCopyPasteAlert(const std::wstring& icon, const std::wstring& title,
                                   const std::wstring& subtitle, const std::wstring& badge,
-                                  bool isCut, bool isPaste) {
-    if (!g_settings.enableCopyPasteAlert || !g_alertHwnd || !IsWindow(g_alertHwnd)) return;
+                                  bool isCut, bool isPaste, bool force) {
+    if ((!g_settings.enableCopyPasteAlert && !force) || !g_alertHwnd || !IsWindow(g_alertHwnd)) return;
     g_cpAlert.icon = icon;
     g_cpAlert.title = title;
     g_cpAlert.subtitle = subtitle;
@@ -5198,6 +6932,7 @@ static LRESULT CALLBACK TaskbarPillWndProc(HWND hwnd, UINT msg, WPARAM wParam, L
             return 0;
 
         case WM_RBUTTONUP:
+            CancelZipExport();
             ClearVectorItems(g_stagedItems);
             g_shelfPinned = false;
             HideTopMiniBarAnimated();
@@ -5210,6 +6945,7 @@ static LRESULT CALLBACK ShelfWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM 
     static bool  s_trackingMouse  = false;
     static bool  s_lDownDragOut   = false;
     static int   s_dragOutRowIdx  = -1;
+    static bool  s_zipPressed     = false;
     static bool  s_didDragOut     = false;
     static POINT s_downPt         = {};
 
@@ -5238,6 +6974,17 @@ static LRESULT CALLBACK ShelfWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM 
                 s_lastPasteAlertTick = now;
                 InspectClipboardForAlert(true);
             }
+            return 0;
+        }
+
+        case WM_APP_ZIP_STARTED: {
+            const bool vi = ComputeUseVietnamese(g_settings.lang);
+            SetShelfToast(PickText(vi, L"Đang tạo ZIP…", L"Creating ZIP…"));
+            return 0;
+        }
+
+        case WM_APP_ZIP_DONE: {
+            FinishZipExport();
             return 0;
         }
 
@@ -5343,6 +7090,19 @@ static LRESULT CALLBACK ShelfWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM 
                 return 0;
             }
 
+            if (s_zipPressed) {
+                if (!IsZipExportRunning() && !g_stagedItems.empty() &&
+                    (std::abs(mx - s_downPt.x) >= 5 || std::abs(my - s_downPt.y) >= 5)) {
+                    s_zipPressed = false;
+                    if (GetCapture() == hwnd) ReleaseCapture();
+                    ExecuteZipDrag();
+                    g_hoverHeaderBtn = 0;
+                    KillTimer(hwnd, IDT_ZIP_TIP);
+                    RenderShelfFrame(false);
+                }
+                return 0;
+            }
+
             auto& curList = GetActiveList();
             if (s_lDownDragOut && !curList.empty() && !g_draggingOut) {
                 int dx = std::abs(mx - s_downPt.x);
@@ -5373,6 +7133,7 @@ static LRESULT CALLBACK ShelfWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM 
             else if (PtInRectF(fx, fy, g_rcBtnPaste))      hovBtn = 5;
             else if (PtInRectF(fx, fy, g_rcBtnClearHist))  hovBtn = 10;
             else if (PtInRectF(fx, fy, g_rcFooterDragAll)) hovBtn = 6;
+            else if (PtInRectF(fx, fy, g_rcFooterZip))     hovBtn = 11;
             else if (PtInRectF(fx, fy, g_rcTabShelf))      hovBtn = 8;
             else if (PtInRectF(fx, fy, g_rcTabClip))       hovBtn = 9;
             else {
@@ -5399,6 +7160,12 @@ static LRESULT CALLBACK ShelfWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM 
                 }
             }
 
+            if (hovBtn != g_hoverHeaderBtn) {
+                // The export percentage is refreshed while the pointer stays on the button
+                if (hovBtn == 11) SetTimer(hwnd, IDT_ZIP_TIP, 500, nullptr);
+                else KillTimer(hwnd, IDT_ZIP_TIP);
+            }
+
             if (hovBtn != g_hoverHeaderBtn || hovFlt != g_hoverFilterIdx ||
                 hovRow != g_hoverRowIdx || hovAct != g_hoverRowAction || hovRm != g_hoverRowRemove) {
                 g_hoverHeaderBtn = hovBtn;
@@ -5423,6 +7190,7 @@ static LRESULT CALLBACK ShelfWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM 
                 if (g_activeTab == ActiveTab::ClipboardHistory && g_settings.replaceWinV) {
                     HideShelfAnimated();
                 } else {
+                    CancelZipExport();
                     ClearVectorItems(g_stagedItems);
                     g_shelfPinned = false;
                     g_hasCustomPos = false;
@@ -5477,11 +7245,19 @@ static LRESULT CALLBACK ShelfWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM 
                     ClearVectorItems(g_clipHistory);
                     SetShelfToast(PickText(vi, L"Đã xóa toàn bộ lịch sử", L"Clipboard history cleared"));
                 } else {
+                    CancelZipExport();
                     ClearVectorItems(g_stagedItems);
                     HideTopMiniBarAnimated();
                     SetShelfToast(PickText(vi, L"Đã xóa toàn bộ kệ", L"Shelf cleared"));
                 }
                 RenderShelfFrame(true);
+                return 0;
+            }
+
+            // Click or drag is decided on release
+            if (g_settings.zipEnabled && PtInRectF(fx, fy, g_rcFooterZip) && g_activeTab == ActiveTab::Shelf) {
+                s_zipPressed = true;
+                SetCapture(hwnd);
                 return 0;
             }
 
@@ -5548,6 +7324,17 @@ static LRESULT CALLBACK ShelfWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM 
         }
 
         case WM_LBUTTONUP: {
+            if (s_zipPressed) {
+                s_zipPressed = false;
+                if (GetCapture() == hwnd) ReleaseCapture();
+                if (PtInRectF(static_cast<float>(GET_X_LPARAM(lParam)),
+                              static_cast<float>(GET_Y_LPARAM(lParam)), g_rcFooterZip)) {
+                    if (IsZipExportRunning()) CancelZipExport();
+                    else StartZipExport();
+                }
+                RenderShelfFrame(false);
+                return 0;
+            }
             if (g_movingShelf) {
                 g_movingShelf = false;
                 if (GetCapture() == hwnd) ReleaseCapture();
@@ -5582,6 +7369,11 @@ static LRESULT CALLBACK ShelfWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM 
         }
 
         case WM_RBUTTONUP: {
+            if (s_zipPressed) {          // Right click cancels a press on the archive button
+                s_zipPressed = false;
+                if (GetCapture() == hwnd) ReleaseCapture();
+                return 0;
+            }
             if (!g_stagedItems.empty()) {
                 MinimizeShelfToTaskbar();
             } else {
@@ -5604,6 +7396,7 @@ static LRESULT CALLBACK ShelfWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM 
         case WM_CAPTURECHANGED: {
             g_movingShelf = false;
             s_lDownDragOut = false;
+            s_zipPressed = false;
             return 0;
         }
 
@@ -5625,6 +7418,20 @@ static LRESULT CALLBACK ShelfWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM 
                 if (g_shelfMinimized) {
                     RenderTaskbarPill(false);
                 }
+                return 0;
+            }
+
+            if (wParam == IDT_ZIP_TIP) {
+                // The leave notification can be lost during a drag: check the pointer
+                POINT pt{};
+                GetCursorPos(&pt);
+                const bool over = WindowFromPoint(pt) == hwnd && ScreenToClient(hwnd, &pt) &&
+                    PtInRectF(static_cast<float>(pt.x), static_cast<float>(pt.y), g_rcFooterZip);
+                if (!over) {
+                    KillTimer(hwnd, IDT_ZIP_TIP);
+                    if (g_hoverHeaderBtn == 11) g_hoverHeaderBtn = 0;
+                }
+                if (g_shelfVisible) RenderShelfFrame(false);
                 return 0;
             }
 
@@ -5661,7 +7468,7 @@ static LRESULT CALLBACK ShelfWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM 
                 if (g_settingsDirty.exchange(false, std::memory_order_acq_rel)) {
                     PostMessageW(hwnd, WM_APP_RELOAD_SETTINGS, 0, 0);
                 }
-                if (g_draggingOut || g_movingShelf) return 0;
+                if (g_draggingOut || g_movingShelf || g_zipDragging) return 0;
 
                 static bool      s_wasLDown = false;
                 static POINT     s_lDownStartPt{};
@@ -5762,6 +7569,7 @@ static LRESULT CALLBACK ShelfWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM 
             KillTimer(hwnd, IDT_TOAST_CLEAR);
             KillTimer(hwnd, IDT_CLIP_DEBOUNCE);
             KillTimer(hwnd, IDT_PILL_SYNC);
+            KillTimer(hwnd, IDT_ZIP_TIP);
             PostQuitMessage(0);
             return 0;
         }
@@ -5789,6 +7597,8 @@ static DWORD WINAPI ShelfUiThreadProc(LPVOID) {
 
     HRESULT hrOle = OleInitialize(nullptr);
     EnsureRegisteredFormats();
+    const std::wstring stagingDir = GetTempStagingDir();
+    if (!stagingDir.empty()) ZipRecoverLeftovers(stagingDir + L"\\zip-pending.txt");
     ClearStagingDirContents();
     g_settings = ReadSettingsFromWindhawk();
     g_settingsDirty.store(false, std::memory_order_relaxed);
@@ -5911,6 +7721,7 @@ static DWORD WINAPI ShelfUiThreadProc(LPVOID) {
         DispatchMessageW(&msg);
     }
 
+    StopZipExport();
     StopInlineAudioPlayback();
     if (g_previewHwnd && IsWindow(g_previewHwnd)) {
         DestroyWindow(g_previewHwnd);
@@ -5960,7 +7771,7 @@ static DWORD WINAPI ShelfUiThreadProc(LPVOID) {
 }
 
 BOOL WhTool_ModInit() {
-    Wh_Log(L"Initializing Drag n Drop Enhanced for Windows 10 and 11 v2.0.1.0 (Tool Mod)...");
+    Wh_Log(L"Initializing Drag n Drop Enhanced for Windows 10 and 11 v2.1.0.0 (Tool Mod)...");
     g_unloading.store(false, std::memory_order_relaxed);
     g_running.store(true, std::memory_order_relaxed);
     g_settingsDirty.store(false, std::memory_order_relaxed);
@@ -5982,7 +7793,7 @@ void WhTool_ModSettingsChanged() {
 }
 
 void WhTool_ModUninit() {
-    Wh_Log(L"Uninitializing Drag n Drop Enhanced for Windows 10 and 11 v2.0.1.0 (Tool Mod)...");
+    Wh_Log(L"Uninitializing Drag n Drop Enhanced for Windows 10 and 11 v2.1.0.0 (Tool Mod)...");
     g_unloading.store(true, std::memory_order_relaxed);
     g_running.store(false, std::memory_order_relaxed);
 
